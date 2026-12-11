@@ -1113,6 +1113,7 @@ html { scroll-behavior: smooth; }
   inset: 0;
   opacity: 0;
   pointer-events: none;
+  will-change: opacity, transform;
 }
 .mission-spark {
   display: grid;
@@ -1156,7 +1157,7 @@ html { scroll-behavior: smooth; }
   display: grid;
   place-items: center;
   background: #3155F5;
-  animation: mission-panel-scene 1.8s linear 1.8s both;
+  animation: mission-panel-scene 2.05s linear 1.65s both;
 }
 .mission-panel-card {
   width: min(78vw, 900px);
@@ -1192,7 +1193,7 @@ html { scroll-behavior: smooth; }
 .mission-space {
   background:#F779B5;
   border:7px solid #151515;
-  animation: mission-space-scene 2.6s linear 3.6s both;
+  animation: mission-space-scene 2.75s linear 3.45s both;
 }
 .mission-space-art {
   position:absolute;
@@ -1218,7 +1219,7 @@ html { scroll-behavior: smooth; }
   place-items:center;
   background:#25C493;
   border:7px solid #151515;
-  animation: mission-align-scene 2s linear 6.2s both;
+  animation: mission-align-scene 2.15s linear 6.05s both;
 }
 .mission-align-center {
   position:relative;
@@ -1252,7 +1253,7 @@ html { scroll-behavior: smooth; }
   border-radius:50%;
   box-shadow:14px 14px 0 #3155F5;
   opacity:0;
-  animation:mission-sphere-wipe 1.8s cubic-bezier(.2,.9,.2,1) 8.2s forwards;
+  animation:mission-sphere-wipe 1.9s cubic-bezier(.2,.9,.2,1) 8.05s forwards;
 }
 .mission-progress {
   position:absolute;
@@ -1292,20 +1293,45 @@ html { scroll-behavior: smooth; }
   text-decoration:none;
 }
 
-@keyframes mission-spark-scene { 0%,100%{opacity:1} 98%{opacity:1} }
+@keyframes mission-spark-scene {
+  0%{opacity:1}
+  82%{opacity:1}
+  100%{opacity:0}
+}
 @keyframes mission-spark-star { 0%,100%{transform:scale(.7) rotate(-8deg)} 50%{transform:scale(1.18) rotate(8deg)} }
 @keyframes mission-ray-out { 0%{transform:scale(.08) rotate(0deg);opacity:0} 55%{transform:scale(3) rotate(18deg);opacity:1} 100%{transform:scale(7) rotate(35deg);opacity:0} }
 @keyframes mission-star-pop { 0%{transform:scale(0) rotate(-30deg);opacity:0} 60%{transform:scale(1.25) rotate(8deg);opacity:1} 100%{transform:scale(1) rotate(0);opacity:1} }
-@keyframes mission-panel-scene { 0%{opacity:0} 1%,100%{opacity:1} }
+@keyframes mission-panel-scene {
+  0%{opacity:0}
+  8%{opacity:1}
+  82%{opacity:1}
+  100%{opacity:0}
+}
 @keyframes mission-panel-slide { 0%{transform:translateX(-120vw) rotate(-4deg)} 70%{transform:translateX(3vw) rotate(2deg)} 100%{transform:translateX(0) rotate(-1deg)} }
 @keyframes mission-mini-enter { 0%{transform:translate(-80vw,150px) rotate(-18deg)} 65%{transform:translate(-10vw,-18px) rotate(8deg)} 100%{transform:translate(0,-30px) rotate(-4deg)} }
-@keyframes mission-space-scene { 0%,100%{opacity:1} }
+@keyframes mission-space-scene {
+  0%{opacity:0}
+  8%{opacity:1}
+  82%{opacity:1}
+  100%{opacity:0}
+}
 @keyframes mission-flying { 0%{transform:translate(300px,330px) rotate(-18deg) scale(.8)} 28%{transform:translate(520px,180px) rotate(12deg) scale(1)} 58%{transform:translate(760px,420px) rotate(-10deg) scale(.95)} 82%{transform:translate(880px,250px) rotate(16deg) scale(.9)} 100%{transform:translate(650px,355px) rotate(-4deg) scale(.75)} }
 @keyframes mission-trail { 0%{opacity:0} 30%,100%{opacity:1} }
 @keyframes mission-planet-pulse { to{transform:scale(1.08) rotate(4deg)} }
-@keyframes mission-align-scene { 0%{opacity:0} 2%,100%{opacity:1} }
+@keyframes mission-align-scene {
+  0%{opacity:0}
+  8%{opacity:1}
+  82%{opacity:1}
+  100%{opacity:0}
+}
 @keyframes mission-align-spin { 0%{transform:rotate(0) scale(.55)} 65%{transform:rotate(540deg) scale(1.08)} 100%{transform:rotate(720deg) scale(1)} }
-@keyframes mission-sphere-wipe { 0%{opacity:1;transform:scale(.04) rotate(0)} 35%{transform:scale(.65) rotate(90deg)} 78%{transform:scale(2.8) rotate(180deg)} 100%{opacity:1;transform:scale(7) rotate(360deg)} }
+@keyframes mission-sphere-wipe {
+  0%{opacity:1;transform:scale(.04) rotate(0)}
+  28%{transform:scale(.65) rotate(90deg)}
+  72%{transform:scale(2.8) rotate(180deg)}
+  88%{opacity:1;transform:scale(7) rotate(360deg)}
+  100%{opacity:0;transform:scale(7) rotate(360deg)}
+}
 
 @media (max-width:700px) {
   .mission-skip { top:12px; right:12px; }

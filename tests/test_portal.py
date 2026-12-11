@@ -38,6 +38,7 @@ class PortalTestCase(unittest.TestCase):
         self.assertIn(b"mission-intro", response.data)
         self.assertIn(b"mission-skip", response.data)
         self.assertIn(b"MISSION 01 / 06", response.data)
+        self.assertIn(b'href="#bit-rocket"', response.data)
         self.assertIn(b"HOW IT WORKS", response.data)
         self.assertIn(b"Admission Review", response.data)
         self.assertIn(b"Does taking the test guarantee admission?", response.data)
