@@ -111,6 +111,10 @@ def create_app(test_config=None):
 
     @app.get("/")
     def register():
+        return render_template("landing.html")
+
+    @app.get("/register")
+    def student_register():
         if session.get("student_id"):
             return redirect(url_for("start_quiz"))
         return render_template("register.html")

@@ -31,6 +31,17 @@ class PortalTestCase(unittest.TestCase):
     def tearDown(self):
         self.temp_dir.cleanup()
 
+    def test_landing_page_reveals_registration_link(self):
+        response = self.client.get("/")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b"Your next score starts here", response.data)
+        self.assertIn(b"launch-intro", response.data)
+        self.assertIn(b"launch-ship", response.data)
+        self.assertIn(b"/register", response.data)
+        response = self.client.get("/register")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b"Student information", response.data)
+
     def test_relative_instance_and_database_paths_are_normalized(self):
         with tempfile.TemporaryDirectory() as temp_dir:
             previous_cwd = os.getcwd()

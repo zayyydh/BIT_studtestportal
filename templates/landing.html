@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Welcome | BIT Student Test Portal{% endblock %}
+{% block content %}
+<div class="launch-intro" id="launch-intro" aria-hidden="true">
+  <div class="launch-spark"></div>
+  <div class="launch-screen">
+    <div class="launch-stage" id="launch-stage">IGNITION</div>
+    <div class="launch-planet launch-planet-one"></div>
+    <div class="launch-planet launch-planet-two"></div>
+    <div class="launch-planet launch-planet-three"></div>
+    <div class="launch-orbit launch-orbit-one"></div>
+    <div class="launch-orbit launch-orbit-two"></div>
+    <div class="launch-ship">
+      <span class="ship-window"></span>
+      <span class="ship-flame"></span>
+    </div>
+  </div>
+  <div class="launch-cover"></div>
+</div>
+<section class="landing" aria-labelledby="landing-title">
+  <div class="landing-card card">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <span class="landing-orb landing-orb-one" aria-hidden="true"></span>
+    <span class="landing-orb landing-orb-two" aria-hidden="true"></span>
+    <p class="landing-kicker">Challenge your knowledge</p>
+    <h1 id="landing-title">Your next score starts here.</h1>
+    <p class="landing-copy">Register for the instant class test, answer the MCQs, and receive your result by email.</p>
+    <div class="landing-loading" id="landing-loading">Preparing your test portal...</div>
+    <a class="button button-primary landing-action" id="landing-register" href="{{ url_for('student_register') }}">Register for the test <span aria-hidden="true">→</span></a>
+    <button class="text-button landing-replay" id="landing-replay" type="button">Replay launch</button>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+  (() => {
+    const registerButton = document.getElementById("landing-register");
+    const loadingText = document.getElementById("landing-loading");
+    const intro = document.getElementById("launch-intro");
+    const replayButton = document.getElementById("landing-replay");
+    const stage = document.getElementById("launch-stage");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const revealButton = () => {
+      loadingText.classList.add("is-hidden");
+      registerButton.classList.add("is-visible");
+    };
+    if (reduceMotion) {
+      intro.classList.add("launch-short");
+      window.setTimeout(revealButton, 1600);
+      window.setTimeout(() => {
+        intro.classList.add("launch-finished");
+        document.body.classList.remove("launching");
+      }, 1400);
+    } else {
+      document.body.classList.add("launching");
+      window.setTimeout(() => { stage.textContent = "ENTERING ORBIT"; }, 1800);
+      window.setTimeout(() => { stage.textContent = "PLANET ALIGNMENT"; }, 3600);
+      window.setTimeout(() => { stage.textContent = "FINAL APPROACH"; }, 5400);
+      window.setTimeout(revealButton, 18000);
+      window.setTimeout(() => {
+        intro.classList.add("launch-finished");
+        document.body.classList.remove("launching");
+      }, 15500);
+    }
+    replayButton.addEventListener("click", () => window.location.reload());
+  })();
+</script>
+{% endblock %}
