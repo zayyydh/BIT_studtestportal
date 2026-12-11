@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Create admin | Northstar{% endblock %}
+{% block content %}
+<section class="narrow-card card">
+  <p class="eyebrow">One-time setup</p>
+  <h1>Create admin account</h1>
+  <p class="intro-copy">Set up the single admin account for managing quizzes and results on this computer.</p>
+  <form method="post" class="stack-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="field"><label for="username">Admin username</label><input id="username" name="username" autocomplete="username" minlength="3" maxlength="80" required></div>
+    <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="new-password" minlength="12" required><p class="field-hint">Use at least 12 characters. The password is stored as a hash.</p></div>
+    <button class="button button-primary" type="submit">Create admin account</button>
+  </form>
+</section>
+{% endblock %}

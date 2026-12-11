@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}{{ "Edit quiz" if quiz else "Create quiz" }} | Northstar{% endblock %}
+{% block content %}
+<section class="intro">
+  <p class="eyebrow"><a class="text-link" href="{{ url_for('admin_quizzes') }}">Quiz sets</a> / Setup</p>
+  <h1>{{ "Edit quiz" if quiz else "Create a quiz" }}</h1>
+  <p class="intro-copy">Each quiz is assigned to one class and has a single time limit for every attempt.</p>
+</section>
+{% include "_admin_nav.html" %}
+<section class="card content-card">
+  <h2>Quiz settings</h2>
+  <form method="post" class="form-grid">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="field field-wide"><label for="title">Quiz title</label><input id="title" name="title" maxlength="160" value="{{ quiz.title if quiz else '' }}" placeholder="e.g. Mathematics practice test" required></div>
+    <div class="field"><label for="class_level">Class</label><select id="class_level" name="class_level" required><option value="10th" {% if quiz and quiz.class_level == '10th' %}selected{% endif %}>Class 10th</option><option value="12th" {% if quiz and quiz.class_level == '12th' %}selected{% endif %}>Class 12th</option></select></div>
+    <div class="field"><label for="duration_minutes">Time limit (minutes)</label><input id="duration_minutes" name="duration_minutes" type="number" min="1" max="600" value="{{ quiz.duration_minutes if quiz else 30 }}" required></div>
+    <div class="field field-wide"><button class="button button-primary" type="submit">{{ "Save settings" if quiz else "Create quiz" }}</button></div>
+  </form>
+</section>
+
+{% if quiz %}
+  <section class="card content-card">
+    <div class="section-heading section-heading-between"><div><h2>Questions</h2><p>Four answer choices are required for every question.</p></div><span class="badge badge-draft">{{ questions|length }} added</span></div>
+    {% if questions %}
+      <ol class="question-summary">
+        {% for question in questions %}
+          <li>
+            <span>{{ question.prompt }}</span>
+            <form method="post" action="{{ url_for('delete_question', quiz_id=quiz.id, question_id=question.id) }}" class="inline-form">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+              <button class="text-button danger-text" type="submit">Remove</button>
+            </form>
+          </li>
+        {% endfor %}
+      </ol>
+    {% else %}
+      <p class="empty-inline">Add at least one MCQ before you can publish this quiz.</p>
+    {% endif %}
+    <form method="post" action="{{ url_for('add_question', quiz_id=quiz.id) }}" class="question-editor">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <h3>Add a multiple-choice question</h3>
+      <div class="field field-wide"><label for="prompt">Question</label><textarea id="prompt" name="prompt" maxlength="1000" required></textarea></div>
+      <div class="form-grid">
+        {% for label in "ABCD" %}
+          <div class="field"><label for="choice_{{ label|lower }}">Choice {{ label }}</label><input id="choice_{{ label|lower }}" name="choice_{{ label|lower }}" maxlength="500" required></div>
+        {% endfor %}
+      </div>
+      <div class="field correct-choice"><label for="correct_choice">Correct answer</label><select id="correct_choice" name="correct_choice" required><option value="">Select correct choice</option>{% for label in "ABCD" %}<option value="{{ label }}">{{ label }}</option>{% endfor %}</select></div>
+      <button class="button button-secondary" type="submit">Add question</button>
+    </form>
+  </section>
+{% endif %}
+{% endblock %}

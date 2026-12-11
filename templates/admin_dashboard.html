@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Admin overview | Northstar{% endblock %}
+{% block content %}
+<section class="intro">
+  <p class="eyebrow">Admin portal</p>
+  <h1>Overview</h1>
+  <p class="intro-copy">Manage class tests and review submitted results.</p>
+</section>
+{% include "_admin_nav.html" %}
+<div class="stat-grid">
+  <article class="stat-card"><span>Registered students</span><strong>{{ stats.students }}</strong></article>
+  <article class="stat-card"><span>Quiz sets</span><strong>{{ stats.quizzes }}</strong></article>
+  <article class="stat-card"><span>Completed attempts</span><strong>{{ stats.attempts }}</strong></article>
+</div>
+<section class="card content-card">
+  <h2>Getting started</h2>
+  <ol class="steps-list">
+    <li>Create a quiz and assign it to class 10th or 12th.</li>
+    <li>Add multiple-choice questions and set the time limit.</li>
+    <li>Publish it when ready. Students in that class can then register and take it.</li>
+  </ol>
+  <a class="button button-primary" href="{{ url_for('create_quiz') }}">Create a quiz</a>
+</section>
+{% endblock %}

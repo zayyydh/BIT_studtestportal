@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Result email template | Northstar{% endblock %}
+{% block content %}
+<section class="intro">
+  <p class="eyebrow">Admin portal</p><h1>Result email</h1>
+  <p class="intro-copy">Edit the message sent to students after they complete a test.</p>
+</section>
+{% include "_admin_nav.html" %}
+<section class="card content-card">
+  <form method="post" class="stack-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="field">
+      <label for="body">Email message</label>
+      <textarea id="body" name="body" class="template-editor" maxlength="10000" required>{{ body }}</textarea>
+      <p class="field-hint">Available placeholders: {student_name}, {quiz_title}, {correct_count}, {question_count}, {accuracy}, {elapsed_seconds}.</p>
+    </div>
+    <button class="button button-primary" type="submit">Save email template</button>
+  </form>
+  <div class="config-note">
+    <strong>Email delivery setup</strong>
+    <p>SMTP credentials are read from local environment variables. Set <code>SMTP_HOST</code>, <code>SMTP_PORT</code>, and <code>SMTP_FROM</code>; optionally set <code>SMTP_USERNAME</code>, <code>SMTP_PASSWORD</code>, and <code>SMTP_USE_TLS</code>. Never put real credentials in the project files.</p>
+  </div>
+</section>
+{% endblock %}

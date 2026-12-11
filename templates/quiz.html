@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}{{ quiz.title }} | Northstar{% endblock %}
+{% block content %}
+<section class="intro intro-row">
+  <div>
+    <p class="eyebrow">Class {{ quiz.class_level }} · Timed assessment</p>
+    <h1>{{ quiz.title }}</h1>
+    <p class="intro-copy">{{ questions|length }} questions. Your result will be emailed after submission.</p>
+  </div>
+  <div class="timer" aria-live="off"><span class="timer-label">Time remaining</span><strong id="quiz-timer">--:--</strong></div>
+</section>
+
+<form id="quiz-form" action="{{ url_for('submit_quiz') }}" method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  {% for question in questions %}
+    <fieldset class="question-card">
+      <legend><span class="question-number">Question {{ loop.index }}</span>{{ question.prompt }}</legend>
+      <div class="choice-list">
+        {% for choice in question.choices %}
+          <label class="choice">
+            <input type="radio" name="answer_{{ question.id }}" value="{{ loop.index0 }}">
+            <span class="choice-letter">{{ "ABCD"[loop.index0] }}</span>
+            <span>{{ choice }}</span>
+          </label>
+        {% endfor %}
+      </div>
+    </fieldset>
+  {% endfor %}
+  <div class="form-footer">
+    <p class="privacy-note">When the timer ends, your test will be submitted automatically. You can only attempt this test once.</p>
+    <button class="button button-primary" type="submit">Submit test <span aria-hidden="true">→</span></button>
+  </div>
+</form>
+{% endblock %}
+{% block scripts %}
+<script>
+  (() => {
+    const timer = document.getElementById("quiz-timer");
+    const form = document.getElementById("quiz-form");
+    let remaining = {{ seconds_left|int }};
+    const render = () => {
+      const minutes = Math.floor(remaining / 60);
+      const seconds = remaining % 60;
+      timer.textContent = `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+      if (remaining <= 0) {
+        form.requestSubmit();
+        return;
+      }
+      remaining -= 1;
+      window.setTimeout(render, 1000);
+    };
+    render();
+  })();
+</script>
+{% endblock %}

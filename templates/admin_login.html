@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Admin login | Northstar{% endblock %}
+{% block content %}
+<section class="narrow-card card">
+  <p class="eyebrow">Admin portal</p>
+  <h1>Welcome back</h1>
+  <p class="intro-copy">Sign in to manage quizzes and view student results.</p>
+  <form method="post" class="stack-form">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="field"><label for="username">Username</label><input id="username" name="username" autocomplete="username" required></div>
+    <div class="field"><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required></div>
+    <button class="button button-primary" type="submit">Sign in</button>
+  </form>
+</section>
+{% endblock %}

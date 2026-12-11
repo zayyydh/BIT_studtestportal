@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Student registration | Northstar{% endblock %}
+{% block content %}
+<section class="intro">
+  <p class="eyebrow">Student portal</p>
+  <h1>Tell us about yourself</h1>
+  <p class="intro-copy">Register to take the test assigned to your class.</p>
+</section>
+
+<section class="card">
+  <div class="card-tab">Student information</div>
+  <form method="post" action="{{ url_for('submit_registration') }}" class="form-body">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="section-heading">
+      <span class="section-icon" aria-hidden="true">01</span>
+      <div><h2>Personal details</h2><p>Fields marked <span class="required">*</span> are required.</p></div>
+    </div>
+    <div class="form-grid">
+      <div class="field">
+        <label for="full_name">Full name <span class="required">*</span></label>
+        <input id="full_name" name="full_name" autocomplete="name" maxlength="120" value="{{ (values or {}).get('full_name', '') }}" placeholder="e.g. Aanya Sharma" required>
+      </div>
+      <div class="field">
+        <label for="class_level">Class <span class="required">*</span></label>
+        <select id="class_level" name="class_level" required>
+          <option value="" disabled {% if not (values or {}).get('class_level') %}selected{% endif %}>Select your class</option>
+          <option value="10th" {% if (values or {}).get('class_level') == '10th' %}selected{% endif %}>Class 10th</option>
+          <option value="12th" {% if (values or {}).get('class_level') == '12th' %}selected{% endif %}>Class 12th</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="mobile">Mobile number <span class="required">*</span></label>
+        <input id="mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" value="{{ (values or {}).get('mobile', '') }}" placeholder="e.g. 98765 43210" required>
+      </div>
+      <div class="field">
+        <label for="email">Email address <span class="required">*</span></label>
+        <input id="email" name="email" type="email" autocomplete="email" maxlength="254" value="{{ (values or {}).get('email', '') }}" placeholder="you@example.com" required>
+      </div>
+      <div class="field field-wide">
+        <label for="school_name">School name <span class="required">*</span></label>
+        <input id="school_name" name="school_name" autocomplete="organization" maxlength="200" value="{{ (values or {}).get('school_name', '') }}" placeholder="Enter your school name" required>
+      </div>
+      <div class="field field-wide">
+        <label for="school_address">School address <span class="required">*</span></label>
+        <textarea id="school_address" name="school_address" autocomplete="street-address" maxlength="1000" placeholder="Include area, city and postal code" required>{{ (values or {}).get('school_address', '') }}</textarea>
+      </div>
+    </div>
+    <div class="form-footer">
+      <p class="privacy-note">Your details are stored on this computer and used to record your test.</p>
+      <button class="button button-primary" type="submit">Continue to your test <span aria-hidden="true">→</span></button>
+    </div>
+  </form>
+</section>
+{% endblock %}
