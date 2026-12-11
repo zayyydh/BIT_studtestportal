@@ -688,60 +688,14 @@ html { scroll-behavior: smooth; }
 .lp-art-card strong { font-size: 58px; line-height: 1; }
 .lp-rocket {
   position: absolute;
-  z-index: 4;
-  right: 12%;
-  top: 46%;
-  width: 120px;
-  height: 58px;
-  background: #fff;
-  border: 4px solid var(--ink);
-  border-radius: 28px 12px 12px 28px;
-  box-shadow: 0 0 0 0 var(--blue);
-  transform: rotate(-18deg);
-  animation: lp-rocket 6s ease-in-out infinite;
-}
-.lp-rocket::before {
-  content: "";
-  position: absolute;
-  z-index: -3;
-  inset: 7px -9px -8px 7px;
-  background: var(--blue);
-  border: 4px solid var(--ink);
-  border-radius: 28px 12px 12px 28px;
-}
-.lp-rocket::after {
-  content: "";
-  position: absolute;
-  z-index: -2;
-  right: -27px;
-  top: 6px;
-  width: 38px;
-  height: 38px;
-  background: #ef3d43;
-  border: 4px solid var(--ink);
-  clip-path: polygon(0 0, 100% 50%, 0 100%);
-  filter: none;
-}
-.lp-rocket-window {
-  position: absolute;
-  right: 20px;
-  top: 11px;
-  width: 28px;
-  height: 28px;
-  background: var(--yellow);
-  border: 3px solid var(--ink);
-  border-radius: 50%;
-}
-.lp-rocket-flame {
-  position: absolute;
-  z-index: -4;
-  left: -42px;
-  top: 12px;
-  width: 46px;
-  height: 24px;
-  background: var(--yellow);
-  border: 3px solid var(--ink);
-  clip-path: polygon(0 50%, 100% 0, 86% 100%);
+  z-index: 20;
+  right: 7%;
+  top: 35%;
+  width: clamp(190px, 16vw, 250px);
+  height: auto;
+  overflow: visible;
+  transform: rotate(-12deg);
+  animation: none;
 }
 @keyframes lp-float { 50% { transform: translateY(-12px) rotate(4deg); } }
 @keyframes lp-rocket { 50% { transform: translate(-18px,-24px) rotate(-12deg); } }
@@ -1066,7 +1020,7 @@ html { scroll-behavior: smooth; }
     left: 8%;
   }
   .lp-art-card strong { font-size: 48px; }
-  .lp-rocket { right: 8%; top: 55%; width: 90px; height: 48px; }
+  .lp-rocket { right: 7%; top: 50%; width: 145px; }
   .lp-sun { width: 230px; height: 230px; }
   .lp-marquee { padding: 13px 0; font-size: 11px; }
   .lp-section { padding: 70px 18px; }
