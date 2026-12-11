@@ -15,6 +15,8 @@ python app.py
 
 Open <http://127.0.0.1:5000/> for student registration. Visit <http://127.0.0.1:5000/admin> to create the single admin account on first use. Choose a password with at least 12 characters.
 
+The first normal local startup also creates published demo MCQ sets for both Class 10th and Class 12th, with five questions in each set. Student mobile numbers must contain exactly 10 digits.
+
 ## Admin workflow
 
 1. Create a quiz, assign it to class 10th or 12th, and set its time limit.

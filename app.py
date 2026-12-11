@@ -28,7 +28,7 @@ from database import get_db, init_app as init_database
 
 ROOT = Path(__file__).resolve().parent
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
-PHONE_RE = re.compile(r"^[0-9+() .\-]{7,20}$")
+PHONE_RE = re.compile(r"^[0-9]{10}$")
 CLASSES = ("10th", "12th")
 CHOICE_LABELS = ("A", "B", "C", "D")
 
@@ -54,12 +54,20 @@ def _secret_key(instance_path):
 def create_app(test_config=None):
     settings = test_config or {}
     instance_path = Path(settings.get("INSTANCE_PATH", ROOT / "instance"))
+    if not instance_path.is_absolute():
+        instance_path = Path.cwd() / instance_path
+    instance_path = instance_path.resolve()
+    database_path = Path(settings.get("DATABASE", instance_path / "students.sqlite3"))
+    if not database_path.is_absolute():
+        database_path = Path.cwd() / database_path
+    database_path = database_path.resolve()
+    database_path.parent.mkdir(parents=True, exist_ok=True)
     app = Flask(__name__, instance_path=str(instance_path))
     Path(app.instance_path).mkdir(parents=True, exist_ok=True)
     configured_secret = settings.get("SECRET_KEY")
     app.config.from_mapping(
         SECRET_KEY=configured_secret or _secret_key(app.instance_path),
-        DATABASE=str(Path(app.instance_path) / "students.sqlite3"),
+        DATABASE=str(database_path),
         SMTP_HOST=os.environ.get("SMTP_HOST", ""),
         SMTP_PORT=int(os.environ.get("SMTP_PORT", "587")),
         SMTP_USERNAME=os.environ.get("SMTP_USERNAME", ""),
@@ -71,7 +79,15 @@ def create_app(test_config=None):
     )
     if settings:
         app.config.update(settings)
-    app.config["SESSION_COOKIE_SECURE"] = not app.testing
+    final_database_path = Path(app.config["DATABASE"])
+    if not final_database_path.is_absolute():
+        final_database_path = Path.cwd() / final_database_path
+    final_database_path = final_database_path.resolve()
+    final_database_path.parent.mkdir(parents=True, exist_ok=True)
+    app.config["DATABASE"] = str(final_database_path)
+    app.config["SESSION_COOKIE_SECURE"] = (
+        os.environ.get("SESSION_COOKIE_SECURE", "false").lower() == "true"
+    )
     init_database(app)
 
     @app.before_request
@@ -295,6 +311,68 @@ def create_app(test_config=None):
         }
         return render_template("admin_dashboard.html", stats=stats)
 
+    @app.get("/admin/students")
+    @admin_required
+    def admin_students():
+        db = get_db()
+        class_level = request.args.get("class_level", "")
+        search = request.args.get("search", "").strip()
+        filters = []
+        params = []
+        if class_level in CLASSES:
+            filters.append("class_level = ?")
+            params.append(class_level)
+        if search:
+            filters.append(
+                "(full_name LIKE ? OR email LIKE ? OR mobile LIKE ? OR school_name LIKE ?)"
+            )
+            pattern = f"%{search}%"
+            params.extend((pattern, pattern, pattern, pattern))
+        where = "WHERE " + " AND ".join(filters) if filters else ""
+        students = db.execute(
+            f"""
+            SELECT s.*,
+                   COUNT(a.id) AS attempt_count,
+                   SUM(CASE WHEN a.submitted_at IS NOT NULL THEN 1 ELSE 0 END) AS completed_count
+            FROM students s
+            LEFT JOIN attempts a ON a.student_id = s.id
+            {where}
+            GROUP BY s.id
+            ORDER BY s.registered_at DESC
+            """,
+            params,
+        ).fetchall()
+        return render_template(
+            "admin_students.html",
+            students=students,
+            filters={"class_level": class_level, "search": search},
+        )
+
+    @app.get("/admin/students/<int:student_id>")
+    @admin_required
+    def admin_student_detail(student_id):
+        db = get_db()
+        student = db.execute(
+            "SELECT * FROM students WHERE id = ?", (student_id,)
+        ).fetchone()
+        if student is None:
+            abort(404)
+        attempts = db.execute(
+            """
+            SELECT a.*, q.title AS quiz_title
+            FROM attempts a
+            JOIN quizzes q ON q.id = a.quiz_id
+            WHERE a.student_id = ?
+            ORDER BY COALESCE(a.submitted_at, a.started_at) DESC
+            """,
+            (student_id,),
+        ).fetchall()
+        return render_template(
+            "admin_student_detail.html",
+            student=student,
+            attempts=attempts,
+        )
+
     @app.get("/admin/quizzes")
     @admin_required
     def admin_quizzes():
@@ -448,17 +526,29 @@ def create_app(test_config=None):
         db = get_db()
         filters = []
         params = []
+        student_name = request.args.get("student_name", "").strip()
         class_level = request.args.get("class_level", "")
         quiz_id = parse_int(request.args.get("quiz_id"))
+        min_score = parse_int(request.args.get("min_score"))
+        max_score = parse_int(request.args.get("max_score"))
         min_accuracy = parse_float(request.args.get("min_accuracy"))
         max_seconds = parse_int(request.args.get("max_seconds"))
         sort = request.args.get("sort", "recent")
+        if student_name:
+            filters.append("s.full_name LIKE ?")
+            params.append(f"%{student_name}%")
         if class_level in CLASSES:
             filters.append("s.class_level = ?")
             params.append(class_level)
         if quiz_id:
             filters.append("a.quiz_id = ?")
             params.append(quiz_id)
+        if min_score is not None and min_score >= 0:
+            filters.append("a.correct_count >= ?")
+            params.append(min_score)
+        if max_score is not None and max_score >= 0:
+            filters.append("a.correct_count <= ?")
+            params.append(max_score)
         if min_accuracy is not None and 0 <= min_accuracy <= 100:
             filters.append("a.accuracy >= ?")
             params.append(min_accuracy)
@@ -475,7 +565,8 @@ def create_app(test_config=None):
         }.get(sort, "a.submitted_at DESC")
         rows = db.execute(
             f"""
-            SELECT a.*, s.full_name, s.email, s.class_level, q.title AS quiz_title
+            SELECT a.*, s.full_name, s.email, s.mobile, s.school_name,
+                   s.school_address, s.class_level, q.title AS quiz_title
             FROM attempts a
             JOIN students s ON s.id = a.student_id
             JOIN quizzes q ON q.id = a.quiz_id
@@ -490,8 +581,11 @@ def create_app(test_config=None):
             results=rows,
             quizzes=quizzes,
             filters={
+                "student_name": student_name,
                 "class_level": class_level,
                 "quiz_id": request.args.get("quiz_id", ""),
+                "min_score": request.args.get("min_score", ""),
+                "max_score": request.args.get("max_score", ""),
                 "min_accuracy": request.args.get("min_accuracy", ""),
                 "max_seconds": request.args.get("max_seconds", ""),
                 "sort": sort,
@@ -545,7 +639,7 @@ def validate_student(values):
     if values["class_level"] not in CLASSES:
         errors.append("Choose class 10th or 12th.")
     if not PHONE_RE.fullmatch(values["mobile"]):
-        errors.append("Enter a valid mobile number.")
+        errors.append("Enter a 10-digit mobile number.")
     if len(values["email"]) > 254 or not EMAIL_RE.fullmatch(values["email"]):
         errors.append("Enter a valid email address.")
     if not values["school_name"] or len(values["school_name"]) > 200:

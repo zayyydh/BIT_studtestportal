@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f7fb">
-  <title>{% block title %}Northstar Student Portal{% endblock %}</title>
+  <title>{% block title %}BIT Student Test Portal{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
   <header class="topbar">
     <a class="brand" href="{{ url_for('register') }}">
-      <span class="brand-mark" aria-hidden="true">N</span>
-      <span>Northstar</span>
+      <span class="brand-mark" aria-hidden="true">B</span>
+      <span>BIT Student Test Portal</span>
     </a>
     <nav class="top-links" aria-label="Main navigation">
       {% if admin_logged_in %}
@@ -38,7 +38,7 @@
     {% endwith %}
     {% block content %}{% endblock %}
   </main>
-  <footer class="site-footer">Northstar Student Portal · Local student testing</footer>
+  <footer class="site-footer">BIT Student Test Portal · Local student testing</footer>
   {% block scripts %}{% endblock %}
 </body>
 </html>

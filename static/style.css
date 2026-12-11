@@ -177,6 +177,10 @@ td small { display: block; margin-top: 4px; color: #8792a5; font-size: 10px; lin
 .correct-choice { max-width: 260px; margin: 17px 0; }
 .filter-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 14px; }
 .filter-button { justify-self: start; }
+.detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+.detail-grid div { display: grid; gap: 5px; min-width: 0; padding: 14px; background: #f8f9fc; border: 1px solid #edf0f5; border-radius: 10px; }
+.detail-grid span { color: var(--muted); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; }
+.detail-grid strong { overflow-wrap: anywhere; font-size: 12px; line-height: 1.55; }
 .error-detail { max-width: 170px; color: var(--red) !important; overflow-wrap: anywhere; }
 .template-editor { min-height: 240px; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; line-height: 1.6; }
 .config-note { margin-top: 24px; padding: 15px 17px; color: #61708a; background: #f7f8fc; border: 1px solid #e9edf4; border-radius: 10px; font-size: 11px; line-height: 1.6; }
@@ -211,6 +215,7 @@ td small { display: block; margin-top: 4px; color: #8792a5; font-size: 10px; lin
   .button-primary { width: 100%; }
   .intro-row > .button { width: 100%; }
   .stat-grid { grid-template-columns: 1fr; }
+  .detail-grid { grid-template-columns: 1fr; }
   .timer { align-self: flex-start; }
   .filter-button { width: 100%; }
 }

@@ -1,3 +1,4 @@
+import json
 import sqlite3
 
 from flask import current_app, g
@@ -114,6 +115,58 @@ def init_db():
         "INSERT OR IGNORE INTO email_templates (id, body) VALUES (1, ?)",
         (DEFAULT_EMAIL_TEMPLATE,),
     )
+    if not current_app.testing:
+        seed_demo_quizzes(db)
+
+
+DEMO_QUIZZES = {
+    "10th": (
+        "Class 10th General Knowledge Demo",
+        [
+            ("Which planet is known as the Red Planet?", ["Venus", "Mars", "Jupiter", "Mercury"], 1),
+            ("What is the chemical symbol for water?", ["O2", "H2O", "CO2", "NaCl"], 1),
+            ("How many continents are there?", ["5", "6", "7", "8"], 2),
+            ("Who wrote 'Romeo and Juliet'?", ["Charles Dickens", "William Shakespeare", "Mark Twain", "Jane Austen"], 1),
+            ("What is 12 multiplied by 4?", ["46", "48", "52", "56"], 1),
+        ],
+    ),
+    "12th": (
+        "Class 12th General Knowledge Demo",
+        [
+            ("Which gas is most abundant in Earth's atmosphere?", ["Oxygen", "Nitrogen", "Carbon dioxide", "Hydrogen"], 1),
+            ("What is the SI unit of electric current?", ["Volt", "Ohm", "Ampere", "Watt"], 2),
+            ("Who is known as the Father of the Constitution of India?", ["Mahatma Gandhi", "Jawaharlal Nehru", "Dr. B. R. Ambedkar", "Sardar Patel"], 2),
+            ("The process of plants making food is called?", ["Respiration", "Transpiration", "Photosynthesis", "Fermentation"], 2),
+            ("What is the derivative of x squared?", ["x", "2x", "x squared", "2"], 1),
+        ],
+    ),
+}
+
+
+def seed_demo_quizzes(db):
+    for class_level, (title, questions) in DEMO_QUIZZES.items():
+        existing = db.execute(
+            "SELECT id FROM quizzes WHERE class_level = ?", (class_level,)
+        ).fetchone()
+        if existing is not None:
+            continue
+        cursor = db.execute(
+            """
+            INSERT INTO quizzes (title, class_level, duration_minutes, is_published)
+            VALUES (?, ?, ?, 1)
+            """,
+            (title, class_level, 10),
+        )
+        quiz_id = cursor.lastrowid
+        for position, (prompt, choices, correct_choice) in enumerate(questions, start=1):
+            db.execute(
+                """
+                INSERT INTO questions
+                    (quiz_id, prompt, choices_json, correct_choice, position)
+                VALUES (?, ?, ?, ?, ?)
+                """,
+                (quiz_id, prompt, json.dumps(choices), correct_choice, position),
+            )
 
 
 def init_app(app):

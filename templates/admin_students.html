@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Registered students | BIT{% endblock %}
+{% block content %}
+<section class="intro intro-row">
+  <div><p class="eyebrow">Admin portal</p><h1>Students</h1><p class="intro-copy">Search registration details and review each student's test activity.</p></div>
+</section>
+{% include "_admin_nav.html" %}
+<section class="card content-card">
+  <form method="get" class="filter-grid">
+    <div class="field">
+      <label for="class_level">Class</label>
+      <select id="class_level" name="class_level">
+        <option value="">All classes</option>
+        <option value="10th" {% if filters.class_level == '10th' %}selected{% endif %}>Class 10th</option>
+        <option value="12th" {% if filters.class_level == '12th' %}selected{% endif %}>Class 12th</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="search">Search</label>
+      <input id="search" name="search" value="{{ filters.search }}" placeholder="Name, email, phone or school">
+    </div>
+    <button class="button button-primary filter-button" type="submit">Apply filters</button>
+  </form>
+</section>
+<section class="card content-card">
+  {% if students %}
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Student</th><th>Class</th><th>Contact</th><th>School</th><th>Attempts</th><th>Registered</th><th>Details</th></tr></thead>
+        <tbody>
+          {% for student in students %}
+            <tr>
+              <td><strong>{{ student.full_name }}</strong></td>
+              <td>{{ student.class_level }}</td>
+              <td><strong>{{ student.email }}</strong><small>{{ student.mobile }}</small></td>
+              <td><strong>{{ student.school_name }}</strong><small>{{ student.school_address }}</small></td>
+              <td>{{ student.completed_count or 0 }} completed / {{ student.attempt_count or 0 }} total</td>
+              <td>{{ student.registered_at|replace("T", " ")|replace("Z", " UTC") }}</td>
+              <td><a class="text-link" href="{{ url_for('admin_student_detail', student_id=student.id) }}">View</a></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="empty-state"><h2>No students match these filters</h2><p>Registered students will appear here.</p></div>
+  {% endif %}
+</section>
+{% endblock %}

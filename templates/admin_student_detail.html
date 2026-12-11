@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}{{ student.full_name }} | BIT{% endblock %}
+{% block content %}
+<section class="intro intro-row">
+  <div><p class="eyebrow">Student record · Class {{ student.class_level }}</p><h1>{{ student.full_name }}</h1></div>
+  <a class="button button-secondary" href="{{ url_for('admin_students') }}">← Back to students</a>
+</section>
+{% include "_admin_nav.html" %}
+<section class="card content-card">
+  <h2>Registration details</h2>
+  <div class="detail-grid">
+    <div><span>Email</span><strong>{{ student.email }}</strong></div>
+    <div><span>Mobile</span><strong>{{ student.mobile }}</strong></div>
+    <div><span>School</span><strong>{{ student.school_name }}</strong></div>
+    <div><span>School address</span><strong>{{ student.school_address }}</strong></div>
+    <div><span>Registered</span><strong>{{ student.registered_at|replace("T", " ")|replace("Z", " UTC") }}</strong></div>
+  </div>
+</section>
+<section class="card content-card">
+  <h2>Test attempts</h2>
+  {% if attempts %}
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Quiz</th><th>Score</th><th>Accuracy</th><th>Time</th><th>Status</th><th>Result email</th></tr></thead>
+        <tbody>
+          {% for attempt in attempts %}
+            <tr>
+              <td>{{ attempt.quiz_title }}</td>
+              <td>{% if attempt.submitted_at %}{{ attempt.correct_count }}/{{ attempt.question_count }}{% else %}In progress{% endif %}</td>
+              <td>{% if attempt.accuracy is not none %}<strong>{{ "%.2f"|format(attempt.accuracy) }}%</strong>{% else %}—{% endif %}</td>
+              <td>{% if attempt.elapsed_seconds is not none %}{{ attempt.elapsed_seconds }} sec{% else %}—{% endif %}</td>
+              <td>{% if attempt.submitted_at %}Submitted {{ attempt.submitted_at|replace("T", " ") }}{% else %}Started {{ attempt.started_at|replace("T", " ") }}{% endif %}</td>
+              <td><span class="badge {% if attempt.email_status == 'sent' %}badge-live{% elif attempt.email_status == 'failed' %}badge-error{% else %}badge-draft{% endif %}">{{ attempt.email_status }}</span></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="empty-state"><h2>No test attempts yet</h2></div>
+  {% endif %}
+</section>
+{% endblock %}

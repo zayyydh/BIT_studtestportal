@@ -1,4 +1,5 @@
 import re
+import os
 import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
@@ -29,6 +30,28 @@ class PortalTestCase(unittest.TestCase):
 
     def tearDown(self):
         self.temp_dir.cleanup()
+
+    def test_relative_instance_and_database_paths_are_normalized(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            previous_cwd = os.getcwd()
+            os.chdir(temp_dir)
+            try:
+                app = create_app(
+                    {
+                        "TESTING": True,
+                        "SECRET_KEY": "test-key-not-for-production",
+                        "INSTANCE_PATH": "instance",
+                        "DATABASE": "instance/test.sqlite3",
+                    }
+                )
+                self.assertTrue(Path(app.config["DATABASE"]).is_absolute())
+                self.assertTrue(Path(app.instance_path).is_absolute())
+                self.assertEqual(
+                    Path(app.config["DATABASE"]),
+                    Path(temp_dir).resolve() / "instance" / "test.sqlite3",
+                )
+            finally:
+                os.chdir(previous_cwd)
 
     def token(self, client, path):
         response = client.get(path)
@@ -95,7 +118,7 @@ class PortalTestCase(unittest.TestCase):
                 "csrf_token": token,
                 "full_name": "Aanya Sharma",
                 "class_level": class_level,
-                "mobile": "+91 98765 43210",
+                "mobile": "9876543210",
                 "email": email,
                 "school_name": "Northstar High School",
                 "school_address": "12 Main Road, Pune",
@@ -177,6 +200,23 @@ class PortalTestCase(unittest.TestCase):
             self.assertEqual(get_db().execute("SELECT COUNT(*) FROM students").fetchone()[0], 1)
             self.assertEqual(get_db().execute("SELECT COUNT(*) FROM attempts").fetchone()[0], 0)
 
+    def test_mobile_number_must_contain_exactly_ten_digits(self):
+        token = self.token(self.client, "/")
+        response = self.client.post(
+            "/",
+            data={
+                "csrf_token": token,
+                "full_name": "Test Student",
+                "class_level": "10th",
+                "mobile": "98765",
+                "email": "ten-digit@example.com",
+                "school_name": "Test School",
+                "school_address": "Test Address",
+            },
+        )
+        self.assertEqual(response.status_code, 400)
+        self.assertIn(b"10-digit mobile number", response.data)
+
     def test_duplicate_email_cannot_create_a_second_attempt(self):
         self.create_admin()
         self.create_quiz()
@@ -188,6 +228,67 @@ class PortalTestCase(unittest.TestCase):
         with self.app.app_context():
             self.assertEqual(get_db().execute("SELECT COUNT(*) FROM students").fetchone()[0], 1)
             self.assertEqual(get_db().execute("SELECT COUNT(*) FROM attempts").fetchone()[0], 1)
+
+    def test_duplicate_submission_does_not_double_count_or_change_answers(self):
+        self.create_admin()
+        quiz_id = self.create_quiz()
+        student = self.app.test_client()
+        response = self.register_student(student)
+        with self.app.app_context():
+            question_id = get_db().execute(
+                "SELECT id FROM questions WHERE quiz_id = ?", (quiz_id,)
+            ).fetchone()["id"]
+        token = TOKEN_RE.search(response.get_data(as_text=True)).group(1)
+        student.post(
+            "/quiz/submit",
+            data={"csrf_token": token, f"answer_{question_id}": "1"},
+        )
+        student.post(
+            "/quiz/submit",
+            data={"csrf_token": token, f"answer_{question_id}": "0"},
+        )
+        with self.app.app_context():
+            result = get_db().execute("SELECT * FROM attempts").fetchone()
+            answer_count = get_db().execute("SELECT COUNT(*) FROM attempt_answers").fetchone()[0]
+            self.assertEqual(result["correct_count"], 1)
+            self.assertEqual(answer_count, 1)
+
+    def test_student_routes_are_protected_in_admin_directory(self):
+        anonymous = self.app.test_client()
+        students_response = anonymous.get("/admin/students")
+        detail_response = anonymous.get("/admin/students/1")
+        self.assertEqual(students_response.status_code, 302)
+        self.assertIn("/admin/login", students_response.headers["Location"])
+        self.assertEqual(detail_response.status_code, 302)
+        self.assertIn("/admin/login", detail_response.headers["Location"])
+
+    def test_admin_can_filter_results_by_name_score_grade_and_fastest(self):
+        self.create_admin()
+        quiz_id = self.create_quiz()
+        student = self.app.test_client()
+        response = self.register_student(student)
+        with self.app.app_context():
+            question_id = get_db().execute(
+                "SELECT id FROM questions WHERE quiz_id = ?", (quiz_id,)
+            ).fetchone()["id"]
+        token = TOKEN_RE.search(response.get_data(as_text=True)).group(1)
+        student.post(
+            "/quiz/submit",
+            data={"csrf_token": token, f"answer_{question_id}": "1"},
+            follow_redirects=True,
+        )
+        response = self.client.get(
+            "/admin/results",
+            query_string={
+                "student_name": "Aanya",
+                "class_level": "10th",
+                "min_score": "1",
+                "max_score": "1",
+                "sort": "fastest",
+            },
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b"Aanya Sharma", response.data)
 
     def test_admin_can_filter_results_by_accuracy_and_completion_time(self):
         self.create_admin()
@@ -205,6 +306,23 @@ class PortalTestCase(unittest.TestCase):
         response = self.client.get("/admin/results?min_accuracy=100&max_seconds=900&sort=accuracy")
         self.assertEqual(response.status_code, 200)
         self.assertIn(b"student@example.com", response.data)
+        self.assertIn(b"9876543210", response.data)
+        self.assertIn(b"Northstar High School", response.data)
+
+    def test_admin_can_search_and_view_complete_student_record(self):
+        self.create_admin()
+        student = self.app.test_client()
+        self.register_student(student)
+        response = self.client.get("/admin/students?search=Northstar")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b"Aanya Sharma", response.data)
+        self.assertIn(b"9876543210", response.data)
+        with self.app.app_context():
+            student_id = get_db().execute("SELECT id FROM students").fetchone()["id"]
+        response = self.client.get(f"/admin/students/{student_id}")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(b"12 Main Road, Pune", response.data)
+        self.assertIn(b"No test attempts yet", response.data)
 
     def test_smtp_success_marks_result_email_sent(self):
         self.create_admin()

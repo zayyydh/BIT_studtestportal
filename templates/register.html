@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Student registration | Northstar{% endblock %}
+{% block title %}Student registration | BIT{% endblock %}
 {% block content %}
 <section class="intro">
   <p class="eyebrow">Student portal</p>
@@ -30,7 +30,7 @@
       </div>
       <div class="field">
         <label for="mobile">Mobile number <span class="required">*</span></label>
-        <input id="mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" value="{{ (values or {}).get('mobile', '') }}" placeholder="e.g. 98765 43210" required>
+        <input id="mobile" name="mobile" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" pattern="[0-9]{10}" value="{{ (values or {}).get('mobile', '') }}" placeholder="e.g. 9876543210" required>
       </div>
       <div class="field">
         <label for="email">Email address <span class="required">*</span></label>

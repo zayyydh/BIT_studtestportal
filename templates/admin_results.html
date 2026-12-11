@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}Student results | Northstar{% endblock %}
+{% block title %}Student results | BIT{% endblock %}
 {% block content %}
 <section class="intro">
   <p class="eyebrow">Admin portal</p><h1>Student results</h1>
@@ -8,11 +8,14 @@
 {% include "_admin_nav.html" %}
 <section class="card content-card">
   <form method="get" class="filter-grid">
-    <div class="field"><label for="class_level">Class</label><select id="class_level" name="class_level"><option value="">All classes</option><option value="10th" {% if filters.class_level == '10th' %}selected{% endif %}>Class 10th</option><option value="12th" {% if filters.class_level == '12th' %}selected{% endif %}>Class 12th</option></select></div>
+    <div class="field"><label for="student_name">Student name</label><input id="student_name" name="student_name" value="{{ filters.student_name }}" placeholder="Search by name"></div>
+    <div class="field"><label for="class_level">Grade / class</label><select id="class_level" name="class_level"><option value="">All grades</option><option value="10th" {% if filters.class_level == '10th' %}selected{% endif %}>Grade 10 / 10th</option><option value="12th" {% if filters.class_level == '12th' %}selected{% endif %}>Grade 12 / 12th</option></select></div>
     <div class="field"><label for="quiz_id">Quiz</label><select id="quiz_id" name="quiz_id"><option value="">All quizzes</option>{% for quiz in quizzes %}<option value="{{ quiz.id }}" {% if filters.quiz_id == quiz.id|string %}selected{% endif %}>{{ quiz.title }} · {{ quiz.class_level }}</option>{% endfor %}</select></div>
+    <div class="field"><label for="min_score">Minimum score</label><input id="min_score" name="min_score" type="number" min="0" step="1" value="{{ filters.min_score }}" placeholder="Any"></div>
+    <div class="field"><label for="max_score">Maximum score</label><input id="max_score" name="max_score" type="number" min="0" step="1" value="{{ filters.max_score }}" placeholder="Any"></div>
     <div class="field"><label for="min_accuracy">Minimum accuracy (%)</label><input id="min_accuracy" name="min_accuracy" type="number" min="0" max="100" step="1" value="{{ filters.min_accuracy }}" placeholder="Any"></div>
-    <div class="field"><label for="max_seconds">Max completion time (seconds)</label><input id="max_seconds" name="max_seconds" type="number" min="1" value="{{ filters.max_seconds }}" placeholder="Any"></div>
-    <div class="field"><label for="sort">Sort results</label><select id="sort" name="sort"><option value="recent" {% if filters.sort == 'recent' %}selected{% endif %}>Most recent</option><option value="accuracy" {% if filters.sort == 'accuracy' %}selected{% endif %}>Highest accuracy, then fastest</option><option value="fastest" {% if filters.sort == 'fastest' %}selected{% endif %}>Fastest, then highest accuracy</option></select></div>
+    <div class="field"><label for="max_seconds">Maximum completion time (seconds)</label><input id="max_seconds" name="max_seconds" type="number" min="1" value="{{ filters.max_seconds }}" placeholder="Any"></div>
+    <div class="field"><label for="sort">Sort results</label><select id="sort" name="sort"><option value="recent" {% if filters.sort == 'recent' %}selected{% endif %}>Most recent</option><option value="accuracy" {% if filters.sort == 'accuracy' %}selected{% endif %}>Highest accuracy first</option><option value="fastest" {% if filters.sort == 'fastest' %}selected{% endif %}>Least completion time first</option></select></div>
     <button class="button button-primary filter-button" type="submit">Apply filters</button>
   </form>
 </section>
@@ -24,7 +27,7 @@
         <tbody>
           {% for result in results %}
             <tr>
-              <td><strong>{{ result.full_name }}</strong><small>{{ result.email }} · Class {{ result.class_level }}</small></td>
+              <td><strong>{{ result.full_name }}</strong><small>{{ result.email }} · Class {{ result.class_level }} · {{ result.mobile }}</small><small>{{ result.school_name }} · {{ result.school_address }}</small></td>
               <td>{{ result.quiz_title }}</td>
               <td>{{ result.correct_count }}/{{ result.question_count }}</td>
               <td><strong>{{ "%.2f"|format(result.accuracy) }}%</strong></td>
