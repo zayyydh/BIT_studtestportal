@@ -34,9 +34,10 @@ class PortalTestCase(unittest.TestCase):
     def test_landing_page_reveals_registration_link(self):
         response = self.client.get("/")
         self.assertEqual(response.status_code, 200)
-        self.assertIn(b"Your next score starts here", response.data)
-        self.assertIn(b"launch-intro", response.data)
-        self.assertIn(b"launch-ship", response.data)
+        self.assertIn(b"YOUR NEXT", response.data)
+        self.assertIn(b"HOW IT WORKS", response.data)
+        self.assertIn(b"Admission Review", response.data)
+        self.assertIn(b"Does taking the test guarantee admission?", response.data)
         self.assertIn(b"/register", response.data)
         response = self.client.get("/register")
         self.assertEqual(response.status_code, 200)
@@ -122,7 +123,7 @@ class PortalTestCase(unittest.TestCase):
         return quiz_id
 
     def register_student(self, client, class_level="10th", email="student@example.com"):
-        token = self.token(client, "/")
+        token = self.token(client, "/register")
         return client.post(
             "/",
             data={
@@ -212,7 +213,7 @@ class PortalTestCase(unittest.TestCase):
             self.assertEqual(get_db().execute("SELECT COUNT(*) FROM attempts").fetchone()[0], 0)
 
     def test_mobile_number_must_contain_exactly_ten_digits(self):
-        token = self.token(self.client, "/")
+        token = self.token(self.client, "/register")
         response = self.client.post(
             "/",
             data={

@@ -7,13 +7,22 @@
   <title>{% block title %}BIT Student Test Portal{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-<body>
+<body class="{% block body_class %}{% endblock %}">
   <header class="topbar">
     <a class="brand" href="{{ url_for('register') }}">
       <span class="brand-mark" aria-hidden="true">B</span>
       <span>BIT Student Test Portal</span>
     </a>
-    <nav class="top-links" aria-label="Main navigation">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="top-links" id="main-navigation" aria-label="Main navigation">
+      {% if request.endpoint == 'register' %}
+        <a href="#about">About</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#contact">Contact</a>
+        <a href="{{ url_for('student_register') }}">Student Login</a>
+      {% endif %}
       {% if admin_logged_in %}
         <a href="{{ url_for('admin_dashboard') }}">Admin portal</a>
         <form action="{{ url_for('admin_logout') }}" method="post" class="inline-form">
@@ -21,7 +30,7 @@
           <button class="link-button" type="submit">Sign out</button>
         </form>
       {% else %}
-        <a href="{{ url_for('admin_login') }}">Admin login</a>
+        <a href="{{ url_for('admin_login') }}">Admin Portal</a>
       {% endif %}
     </nav>
   </header>
@@ -38,7 +47,28 @@
     {% endwith %}
     {% block content %}{% endblock %}
   </main>
+  {% block footer %}
   <footer class="site-footer">BIT Student Test Portal · Local student testing</footer>
+  {% endblock %}
+  <script>
+    (() => {
+      const menuToggle = document.querySelector(".menu-toggle");
+      const navigation = document.querySelector("#main-navigation");
+      if (menuToggle && navigation) {
+        menuToggle.addEventListener("click", () => {
+          const open = menuToggle.getAttribute("aria-expanded") === "true";
+          menuToggle.setAttribute("aria-expanded", String(!open));
+          navigation.classList.toggle("is-open", !open);
+        });
+        navigation.querySelectorAll("a").forEach((link) => {
+          link.addEventListener("click", () => {
+            menuToggle.setAttribute("aria-expanded", "false");
+            navigation.classList.remove("is-open");
+          });
+        });
+      }
+    })();
+  </script>
   {% block scripts %}{% endblock %}
 </body>
 </html>
