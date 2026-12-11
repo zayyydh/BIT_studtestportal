@@ -695,24 +695,32 @@ html { scroll-behavior: smooth; }
   height: 58px;
   background: #fff;
   border: 4px solid var(--ink);
-  border-radius: 70% 35% 35% 70%;
-  box-shadow: 8px 8px 0 var(--blue);
+  border-radius: 28px 12px 12px 28px;
+  box-shadow: 0 0 0 0 var(--blue);
   transform: rotate(-18deg);
   animation: lp-rocket 6s ease-in-out infinite;
+}
+.lp-rocket::before {
+  content: "";
+  position: absolute;
+  z-index: -3;
+  inset: 7px -9px -8px 7px;
+  background: var(--blue);
+  border: 4px solid var(--ink);
+  border-radius: 28px 12px 12px 28px;
 }
 .lp-rocket::after {
   content: "";
   position: absolute;
+  z-index: -2;
   right: -27px;
   top: 6px;
   width: 38px;
   height: 38px;
   background: #ef3d43;
-  border-top: 4px solid var(--ink);
-  border-right: 4px solid var(--ink);
-  border-bottom: 4px solid var(--ink);
+  border: 4px solid var(--ink);
   clip-path: polygon(0 0, 100% 50%, 0 100%);
-  filter: drop-shadow(4px 4px 0 var(--ink));
+  filter: none;
 }
 .lp-rocket-window {
   position: absolute;
@@ -726,8 +734,9 @@ html { scroll-behavior: smooth; }
 }
 .lp-rocket-flame {
   position: absolute;
+  z-index: -4;
   left: -42px;
-  top: 13px;
+  top: 12px;
   width: 46px;
   height: 24px;
   background: var(--yellow);
