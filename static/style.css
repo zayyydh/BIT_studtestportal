@@ -700,6 +700,20 @@ html { scroll-behavior: smooth; }
   transform: rotate(-18deg);
   animation: lp-rocket 6s ease-in-out infinite;
 }
+.lp-rocket::after {
+  content: "";
+  position: absolute;
+  right: -27px;
+  top: 6px;
+  width: 38px;
+  height: 38px;
+  background: #ef3d43;
+  border-top: 4px solid var(--ink);
+  border-right: 4px solid var(--ink);
+  border-bottom: 4px solid var(--ink);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  filter: drop-shadow(4px 4px 0 var(--ink));
+}
 .lp-rocket-window {
   position: absolute;
   right: 20px;
