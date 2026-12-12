@@ -669,6 +669,13 @@ html { scroll-behavior: smooth; }
   letter-spacing: .7px;
   text-transform: uppercase;
 }
+.lp-bit-logo {
+  width: 64px;
+  height: 64px;
+  flex: 0 0 64px;
+  display: block;
+  object-fit: contain;
+}
 .lp-eyebrow span {
   display: grid;
   width: 38px;
@@ -1029,11 +1036,17 @@ html { scroll-behavior: smooth; }
   place-items: center;
   position: relative;
   color: var(--ink);
-  background: var(--green);
+  background: var(--canvas);
   border: 4px solid var(--ink);
   box-shadow: 12px 12px 0 var(--ink);
   transform: rotate(-2deg);
   overflow: hidden;
+}
+.lp-about-logo {
+  display: block;
+  width: min(78%, 340px);
+  height: auto;
+  object-fit: contain;
 }
 .lp-about-art span {
   position: absolute;
@@ -1104,6 +1117,7 @@ html { scroll-behavior: smooth; }
 }
 .lp-footer-main { display: flex; align-items: center; gap: 20px; padding-bottom: 42px; border-bottom: 2px solid #fff; }
 .lp-footer-brand { display: flex; align-items: center; gap: 10px; font-size: 28px; }
+.lp-footer-logo { display: block; width: clamp(112px, 15vw, 170px); height: auto; object-fit: contain; }
 .lp-footer-main p { margin: 0; color: #ccc; line-height: 1.5; }
 .lp-footer-links {
   display: grid;
@@ -1248,30 +1262,23 @@ html { scroll-behavior: smooth; }
   .lp-grade-card { transition: none; }
 }
 
-/* Mission BIT six-scene 2D intro */
+/* Short SCOPE origin animation */
 .mission-playing { overflow: hidden; }
 .mission-intro {
   position: fixed;
   z-index: 2000;
   inset: 0;
   overflow: hidden;
-  background: #151515;
+  background: #F5F1DF;
   color: #151515;
   opacity: 1;
   visibility: visible;
-  transition: opacity .45s ease, visibility .45s ease;
+  transition: opacity .32s ease, visibility .32s ease;
 }
 .mission-intro.mission-finished {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-}
-.mission-intro.gsap-controlled .mission-scene,
-.mission-intro.gsap-controlled .mission-sphere {
-  animation: none;
-}
-.mission-intro.gsap-controlled .mission-progress i {
-  transition: none;
 }
 .mission-skip {
   position: absolute;
@@ -1283,7 +1290,8 @@ html { scroll-behavior: smooth; }
   align-items: center;
   gap: 10px;
   padding: 8px 12px;
-  background: #FFFFFF;
+  background: #fff;
+  color: #151515;
   border: 3px solid #151515;
   box-shadow: 5px 5px 0 #151515;
   font-size: 11px;
@@ -1301,267 +1309,81 @@ html { scroll-behavior: smooth; }
   border-radius: 50%;
   font-size: 16px;
 }
+.mission-skip:focus-visible { outline: 3px solid #3155F5; outline-offset: 4px; }
 .mission-scene {
   position: absolute;
   inset: 0;
-  opacity: 0;
+  display: grid;
+  place-items: center;
   pointer-events: none;
-  will-change: opacity, transform;
 }
-.mission-spark {
-  display: grid;
-  place-items: center;
-  background: #151515;
-  animation: mission-spark-scene 1.8s linear both;
+.mission-universe { display: block; width: min(84vw, 900px); height: auto; overflow: visible; }
+.mission-spark,
+.mission-spark-details,
+.mission-burst,
+.mission-planets,
+.mission-core,
+.mission-core-shadow {
+  opacity: 0;
+  will-change: transform, opacity;
 }
-.mission-spark-star {
-  position: absolute;
-  z-index: 4;
-  color: #FFE500;
-  font-size: clamp(90px,18vw,220px);
-  line-height: 1;
-  text-shadow: 8px 8px 0 #3155F5;
-  animation: mission-spark-star .7s steps(3) infinite;
-}
-.mission-spark-ray {
-  position: absolute;
-  width: 110px;
-  height: 110px;
-  background: #FFE500;
-  border: 7px solid #151515;
-  clip-path: polygon(50% 0,62% 34%,100% 50%,62% 66%,50% 100%,38% 66%,0 50%,38% 34%);
-  animation: mission-ray-out 1.2s cubic-bezier(.2,.9,.2,1) .35s both;
-}
-.mission-spark-ray-b { transform: rotate(45deg) scale(.7); animation-delay:.48s; }
-.mission-spark-dot,
-.mission-spark-plus {
-  position: absolute;
-  font-weight: 950;
-  animation: mission-star-pop .9s cubic-bezier(.2,.8,.2,1) .25s both;
-}
-.mission-spark-dot { width: 24px; height:24px; background:#F779B5; border:5px solid #151515; transform:rotate(45deg); }
-.mission-spark-dot-a { left:24%; top:28%; }
-.mission-spark-dot-b { right:22%; bottom:23%; background:#25C493; }
-.mission-spark-plus { color:#FFFFFF; font-size:54px; }
-.mission-spark-plus-a { left:18%; bottom:22%; }
-.mission-spark-plus-b { right:18%; top:24%; color:#FFE500; }
-
-.mission-panel {
-  display: grid;
-  place-items: center;
-  background: #3155F5;
-  animation: mission-panel-scene 2.05s linear 1.65s both;
-}
-.mission-panel-card {
-  width: min(78vw, 900px);
-  min-height: 430px;
-  display: grid;
-  align-content: center;
-  padding: clamp(28px,5vw,70px);
-  background: #FFE500;
-  border: 7px solid #151515;
-  box-shadow: 18px 18px 0 #151515;
-  transform: translateX(-120vw) rotate(-4deg);
-  animation: mission-panel-slide .75s cubic-bezier(.18,.9,.2,1) 1.98s forwards;
-}
-.mission-panel-card p { margin:0 0 20px; font-size:12px; font-weight:950; letter-spacing:3px; }
-.mission-panel-card h2 {
-  margin:0;
-  font-size:clamp(42px,7vw,96px);
-  line-height:.88;
-  letter-spacing:-4px;
-  text-transform:uppercase;
-  overflow:hidden;
-}
-.mission-panel-card h2 span { color:#3155F5; -webkit-text-stroke:2px #151515; }
-.mission-mini-ship {
-  position:absolute;
-  right:8%;
-  bottom:-180px;
-  width:min(280px,32vw);
-  filter:drop-shadow(10px 10px 0 #151515);
-  animation:mission-mini-enter 1.1s cubic-bezier(.2,.8,.2,1) 2.5s forwards;
-}
-
-.mission-space {
-  background:#F779B5;
-  border:7px solid #151515;
-  animation: mission-space-scene 2.75s linear 3.45s both;
-}
-.mission-space-art {
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  background:
-    linear-gradient(rgba(21,21,21,.07) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(21,21,21,.07) 1px,transparent 1px),
-    #F779B5;
-  background-size:50px 50px;
-}
-.mission-flying-ship {
-  transform-origin: 50% 50%;
-  transform-box: fill-box;
-  animation:mission-flying 2.2s cubic-bezier(.35,.7,.15,1) .15s both;
-}
-.mission-trail { animation:mission-trail 1.4s steps(3) .2s both; }
-.mission-planet-pink { animation:mission-planet-pulse 1.2s ease-in-out infinite alternate; }
-.mission-planet-green { animation:mission-planet-pulse 1.2s ease-in-out .2s infinite alternate; }
-.mission-planet-blue { animation:mission-planet-pulse 1.2s ease-in-out .4s infinite alternate; }
-.mission-planet-yellow { animation:mission-planet-pulse 1.2s ease-in-out .6s infinite alternate; }
-.mission-star { animation:mission-star-pop .8s steps(2) infinite alternate; }
-
-.mission-align {
-  display:grid;
-  place-items:center;
-  background:#25C493;
-  border:7px solid #151515;
-  animation: mission-align-scene 2.15s linear 6.05s both;
-}
-.mission-align-center {
-  position:relative;
-  width:min(54vw,580px);
-  aspect-ratio:1;
-  animation:mission-align-spin 1.7s cubic-bezier(.2,.8,.2,1) both;
-}
-.mission-align-planet,
-.mission-align-core {
-  position:absolute;
-  left:50%;
-  top:50%;
-  border:7px solid #151515;
-  border-radius:50%;
-}
-.mission-align-pink { width:58%; height:58%; margin:-29% 0 0 -29%; background:#F779B5; transform:translate(-38%,-38%); }
-.mission-align-green { width:54%; height:54%; margin:-27% 0 0 -27%; background:#25C493; transform:translate(38%,-38%); }
-.mission-align-blue { width:56%; height:56%; margin:-28% 0 0 -28%; background:#3155F5; transform:translate(-38%,38%); }
-.mission-align-yellow { width:52%; height:52%; margin:-26% 0 0 -26%; background:#FFE500; transform:translate(38%,38%); }
-.mission-align-core { z-index:5; width:34%; height:34%; margin:-17% 0 0 -17%; background:#FFE500; box-shadow:10px 10px 0 #151515; }
+.mission-planets { transform-origin: 400px 250px; }
 .mission-sphere {
-  position:absolute;
-  z-index:50;
-  left:50%;
-  top:50%;
-  width:min(34vw,360px);
-  aspect-ratio:1;
-  margin:min(-17vw,-180px);
-  background:#FFE500;
-  border:8px solid #151515;
-  border-radius:50%;
-  box-shadow:14px 14px 0 #3155F5;
-  opacity:0;
-  animation:mission-sphere-wipe 1.9s cubic-bezier(.2,.9,.2,1) 8.05s forwards;
+  position: fixed;
+  z-index: 50;
+  left: 0;
+  top: 0;
+  width: 116px;
+  height: 116px;
+  margin: 0;
+  background: #FFE500;
+  border: 8px solid #151515;
+  border-radius: 50%;
+  box-shadow: 10px 10px 0 #151515;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform-origin: center center;
+  will-change: left, top, width, height, transform, border-radius;
 }
 .mission-progress {
-  position:absolute;
-  z-index:120;
-  left:22px;
-  bottom:22px;
-  width:210px;
-  height:46px;
-  display:grid;
-  align-content:center;
-  padding:7px;
-  background:#FFFFFF;
-  border:3px solid #151515;
-  box-shadow:6px 6px 0 #151515;
-  font-size:10px;
-  font-weight:950;
-  letter-spacing:1px;
+  position: absolute;
+  z-index: 120;
+  left: 22px;
+  bottom: 22px;
+  width: 190px;
+  min-height: 44px;
+  display: grid;
+  align-content: center;
+  padding: 7px;
+  background: #fff;
+  border: 3px solid #151515;
+  box-shadow: 6px 6px 0 #151515;
+  font-size: 10px;
+  font-weight: 950;
+  letter-spacing: 1px;
 }
 .mission-progress i {
-  display:block;
-  height:5px;
-  margin-top:5px;
-  background:#3155F5;
-  transform-origin:left;
-  transform:scaleX(.08);
-  transition:transform .55s cubic-bezier(.2,.8,.2,1);
+  display: block;
+  height: 5px;
+  margin-top: 5px;
+  background: #3155F5;
+  transform: scaleX(.08);
+  transform-origin: left;
+  transition: transform .25s ease-out;
 }
 
-@keyframes mission-spark-scene {
-  0%{opacity:1}
-  82%{opacity:1}
-  100%{opacity:0}
-}
-@keyframes mission-spark-star { 0%,100%{transform:scale(.7) rotate(-8deg)} 50%{transform:scale(1.18) rotate(8deg)} }
-@keyframes mission-ray-out { 0%{transform:scale(.08) rotate(0deg);opacity:0} 55%{transform:scale(3) rotate(18deg);opacity:1} 100%{transform:scale(7) rotate(35deg);opacity:0} }
-@keyframes mission-star-pop { 0%{transform:scale(0) rotate(-30deg);opacity:0} 60%{transform:scale(1.25) rotate(8deg);opacity:1} 100%{transform:scale(1) rotate(0);opacity:1} }
-@keyframes mission-panel-scene {
-  0%{opacity:0}
-  8%{opacity:1}
-  82%{opacity:1}
-  100%{opacity:0}
-}
-@keyframes mission-panel-slide { 0%{transform:translateX(-120vw) rotate(-4deg)} 70%{transform:translateX(3vw) rotate(2deg)} 100%{transform:translateX(0) rotate(-1deg)} }
-@keyframes mission-mini-enter { 0%{transform:translate(-80vw,150px) rotate(-18deg)} 65%{transform:translate(-10vw,-18px) rotate(8deg)} 100%{transform:translate(0,-30px) rotate(-4deg)} }
-@keyframes mission-space-scene {
-  0%{opacity:0}
-  8%{opacity:1}
-  82%{opacity:1}
-  100%{opacity:0}
-}
-@keyframes mission-flying {
-  0%{transform:translate(300px,330px) rotate(-35deg) scale(.82,.88)}
-  28%{transform:translate(520px,180px) rotate(-35deg) scale(1.06,.94)}
-  58%{transform:translate(760px,420px) rotate(42deg) scale(.98,1.04)}
-  82%{transform:translate(880px,250px) rotate(-42deg) scale(1.04,.96)}
-  100%{transform:translate(650px,355px) rotate(145deg) scale(.78,.86)}
-}
-@keyframes mission-trail { 0%{opacity:0} 30%,100%{opacity:1} }
-@keyframes mission-planet-pulse { to{transform:scale(1.08) rotate(4deg)} }
-@keyframes mission-align-scene {
-  0%{opacity:0}
-  8%{opacity:1}
-  82%{opacity:1}
-  100%{opacity:0}
-}
-@keyframes mission-align-spin { 0%{transform:rotate(0) scale(.55)} 65%{transform:rotate(540deg) scale(1.08)} 100%{transform:rotate(720deg) scale(1)} }
-@keyframes mission-sphere-wipe {
-  0%{opacity:1;transform:scale(.04) rotate(0)}
-  28%{transform:scale(.65) rotate(90deg)}
-  72%{transform:scale(2.8) rotate(180deg)}
-  88%{opacity:1;transform:scale(7) rotate(360deg)}
-  100%{opacity:0;transform:scale(7) rotate(360deg)}
-}
-
-@media (max-width:700px) {
-  .lp-scope-label {
-    align-items: flex-start;
-    gap: 9px;
-  }
-  .lp-scope-label span {
-    min-width: 74px;
-    height: 34px;
-  }
-  .lp-scope-label strong {
-    max-width: 190px;
-    padding-top: 2px;
-    font-size: 9px;
-  }
-  .mission-skip { top:12px; right:12px; }
-  .mission-panel-card { width:calc(100vw - 40px); min-height:330px; border-width:5px; box-shadow:10px 10px 0 #151515; }
-  .mission-panel-card h2 { font-size:clamp(34px,10vw,58px); letter-spacing:-2px; }
-  .mission-mini-ship { width:190px; right:-10px; }
-  .mission-progress { left:12px; bottom:12px; width:170px; }
-  .mission-align-center { width:min(82vw,420px); }
-  .mission-sphere { width:58vw; margin:-29vw; }
-  .mission-flying-ship {
-    width:160px;
-    height:95px;
-    animation-name:mission-flying-mobile;
-  }
-}
-
-@keyframes mission-flying-mobile {
-  0%{transform:translate(35px,300px) rotate(-35deg) scale(.82,.88)}
-  28%{transform:translate(150px,150px) rotate(-35deg) scale(1.06,.94)}
-  58%{transform:translate(245px,300px) rotate(42deg) scale(.98,1.04)}
-  82%{transform:translate(290px,180px) rotate(-42deg) scale(1.04,.96)}
-  100%{transform:translate(180px,290px) rotate(145deg) scale(.78,.86)}
+@media (max-width: 700px) {
+  .lp-scope-label { align-items: flex-start; gap: 9px; }
+  .lp-scope-label span { min-width: 74px; height: 34px; }
+  .lp-scope-label strong { max-width: 190px; padding-top: 2px; font-size: 9px; }
+  .mission-skip { top: 12px; right: 12px; }
+  .mission-universe { width: 94vw; }
+  .mission-progress { left: 12px; bottom: 12px; width: 170px; }
+  .mission-sphere { width: 104px; height: 104px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mission-intro { display:none !important; }
-  .mission-playing { overflow:auto; }
+  .mission-intro { display: none !important; }
+  .mission-playing { overflow: auto; }
 }

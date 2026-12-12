@@ -37,7 +37,7 @@ class PortalTestCase(unittest.TestCase):
         self.assertIn(b"YOUR NEXT", response.data)
         self.assertIn(b"mission-intro", response.data)
         self.assertIn(b"mission-skip", response.data)
-        self.assertIn(b"MISSION 01 / 06", response.data)
+        self.assertIn(b"ORIGIN 01 / 05", response.data)
         self.assertIn(b'href="#bit-rocket"', response.data)
         self.assertIn(b"HOW IT WORKS", response.data)
         self.assertIn(b"SCOPE Review", response.data)

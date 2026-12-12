@@ -33,77 +33,60 @@
     </symbol>
   </defs>
 </svg>
-<div class="mission-intro" id="mission-intro" aria-label="Mission BIT introduction" aria-live="polite">
+<div class="mission-intro" id="mission-intro" role="group" aria-label="SCOPE origin animation">
   <button class="mission-skip" id="mission-skip" type="button">Skip intro <span>×</span></button>
 
-  <div class="mission-scene mission-spark" aria-hidden="true">
-    <span class="mission-spark-star">✦</span>
-    <span class="mission-spark-ray mission-spark-ray-a"></span>
-    <span class="mission-spark-ray mission-spark-ray-b"></span>
-    <span class="mission-spark-dot mission-spark-dot-a"></span>
-    <span class="mission-spark-dot mission-spark-dot-b"></span>
-    <span class="mission-spark-plus mission-spark-plus-a">+</span>
-    <span class="mission-spark-plus mission-spark-plus-b">+</span>
-  </div>
+  <div class="mission-scene mission-universe-scene" aria-hidden="true">
+    <svg class="mission-universe" viewBox="0 0 800 500" role="presentation">
+      <path class="mission-spark" d="M400 224L407 243L426 250L407 257L400 276L393 257L374 250L393 243Z" fill="#FFE500" stroke="#151515" stroke-width="5" stroke-linejoin="round" transform-origin="400 250"/>
+      <g class="mission-burst" transform-origin="400 250">
+        <path d="M400 132L426 193L491 164L473 231L543 250L473 269L491 336L426 307L400 368L374 307L309 336L327 269L257 250L327 231L309 164L374 193Z" fill="#FFE500" stroke="#151515" stroke-width="9" stroke-linejoin="round"/>
+        <path d="M400 153L414 218L447 194L433 238L486 250L433 262L447 306L414 282L400 347L386 282L353 306L367 262L314 250L367 238L353 194L386 218Z" fill="#F779B5" stroke="#151515" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M400 181L414 239L469 250L414 261L400 319L386 261L331 250L386 239Z" fill="#3155F5" stroke="#151515" stroke-width="7" stroke-linejoin="round"/>
+        <circle cx="400" cy="250" r="24" fill="#25C493" stroke="#151515" stroke-width="7"/>
+      </g>
 
-  <div class="mission-scene mission-panel" aria-hidden="true">
-    <div class="mission-panel-card">
-      <p>MISSION BIT / 01</p>
-      <h2>EVERY GREAT JOURNEY<br><span>STARTS WITH A SPARK.</span></h2>
-    </div>
-    <svg class="mission-mini-ship" viewBox="0 0 220 130" aria-hidden="true"><use href="#bit-rocket"/></svg>
-  </div>
+      <g class="mission-planets" transform-origin="400 250">
+        <g class="mission-planet mission-planet-yellow" transform-origin="250 150">
+          <ellipse cx="250" cy="150" rx="69" ry="23" fill="none" stroke="#151515" stroke-width="7" transform="rotate(-24 250 150)"/>
+          <circle cx="250" cy="150" r="47" fill="#FFE500" stroke="#151515" stroke-width="8"/>
+          <path d="M224 150H276M250 124V176" stroke="#151515" stroke-width="6"/>
+        </g>
+        <g class="mission-planet mission-planet-pink" transform-origin="550 150">
+          <ellipse cx="550" cy="150" rx="70" ry="24" fill="none" stroke="#151515" stroke-width="7" transform="rotate(20 550 150)"/>
+          <circle cx="550" cy="150" r="49" fill="#F779B5" stroke="#151515" stroke-width="8"/>
+          <circle cx="534" cy="137" r="7" fill="#FFE500" stroke="#151515" stroke-width="4"/>
+        </g>
+        <g class="mission-planet mission-planet-blue" transform-origin="250 350">
+          <circle cx="250" cy="350" r="46" fill="#3155F5" stroke="#151515" stroke-width="8"/>
+          <circle cx="233" cy="336" r="8" fill="#FFFFFF" stroke="#151515" stroke-width="4"/>
+          <circle cx="268" cy="365" r="7" fill="#FFE500" stroke="#151515" stroke-width="4"/>
+        </g>
+        <g class="mission-planet mission-planet-green" transform-origin="550 350">
+          <ellipse cx="550" cy="350" rx="67" ry="22" fill="none" stroke="#151515" stroke-width="7" transform="rotate(-20 550 350)"/>
+          <circle cx="550" cy="350" r="49" fill="#25C493" stroke="#151515" stroke-width="8"/>
+          <path d="M520 340H580M515 355H585M527 370H573" stroke="#151515" stroke-width="5"/>
+        </g>
+      </g>
 
-  <div class="mission-scene mission-space" aria-hidden="true">
-    <svg class="mission-space-art" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
-      <path class="mission-orbit mission-orbit-a" d="M110 410C255 180 510 120 720 280C930 440 1050 400 1120 260" fill="none" stroke="#151515" stroke-width="7"/>
-      <path class="mission-orbit mission-orbit-b" d="M180 180C420 20 880 70 1030 330C1120 490 920 620 650 590" fill="none" stroke="#151515" stroke-width="7"/>
-      <g class="mission-planet mission-planet-pink">
-        <ellipse cx="270" cy="320" rx="82" ry="82" fill="#F779B5" stroke="#151515" stroke-width="8"/>
-        <ellipse cx="270" cy="320" rx="118" ry="28" fill="none" stroke="#151515" stroke-width="8" transform="rotate(-18 270 320)"/>
+      <g class="mission-spark-details">
+        <path d="M196 221V247M183 234H209" stroke="#151515" stroke-width="7" stroke-linecap="round"/>
+        <path d="M604 246V270M592 258H616" stroke="#151515" stroke-width="7" stroke-linecap="round"/>
+        <rect x="388" y="68" width="24" height="24" fill="#25C493" stroke="#151515" stroke-width="6" transform="rotate(45 400 80)"/>
       </g>
-      <g class="mission-planet mission-planet-green">
-        <circle cx="760" cy="220" r="72" fill="#25C493" stroke="#151515" stroke-width="8"/>
-        <path d="M708 218H812M760 168V272" stroke="#151515" stroke-width="7"/>
-      </g>
-      <g class="mission-planet mission-planet-blue">
-        <circle cx="890" cy="520" r="66" fill="#3155F5" stroke="#151515" stroke-width="8"/>
-        <circle cx="870" cy="500" r="9" fill="#FFFFFF" stroke="#151515" stroke-width="5"/>
-        <circle cx="912" cy="540" r="7" fill="#FFE500" stroke="#151515" stroke-width="4"/>
-      </g>
-      <g class="mission-planet mission-planet-yellow">
-        <circle cx="520" cy="520" r="48" fill="#FFE500" stroke="#151515" stroke-width="8"/>
-        <path d="M520 454V586M454 520H586" stroke="#151515" stroke-width="5"/>
-      </g>
-      <g class="mission-star mission-star-a"><path d="M120 120H144M132 108V132" stroke="#151515" stroke-width="9"/><rect x="128" y="116" width="8" height="8" fill="#FFE500"/></g>
-      <g class="mission-star mission-star-b"><path d="M1060 160H1090M1075 145V175" stroke="#151515" stroke-width="9"/><circle cx="1075" cy="160" r="7" fill="#F779B5" stroke="#151515" stroke-width="5"/></g>
-      <g class="mission-star mission-star-c"><rect x="1000" y="610" width="28" height="28" fill="#25C493" stroke="#151515" stroke-width="7"/><path d="M1014 602V646M996 624H1032" stroke="#151515" stroke-width="7"/></g>
-      <g class="mission-trail" fill="#FFE500" stroke="#151515" stroke-width="5">
-        <rect x="340" y="360" width="18" height="18"/>
-        <rect x="375" y="338" width="14" height="14"/>
-        <circle cx="405" cy="322" r="8"/>
-      </g>
-      <svg class="mission-flying-ship" x="300" y="330" width="220" height="130" viewBox="0 0 220 130"><use href="#bit-rocket"/></svg>
+
+      <circle class="mission-core-shadow" cx="410" cy="260" r="58" fill="#151515"/>
+      <circle class="mission-core" cx="400" cy="250" r="58" fill="#FFE500" stroke="#151515" stroke-width="8"/>
     </svg>
   </div>
 
-  <div class="mission-scene mission-align" aria-hidden="true">
-    <div class="mission-align-center">
-      <span class="mission-align-planet mission-align-pink"></span>
-      <span class="mission-align-planet mission-align-green"></span>
-      <span class="mission-align-planet mission-align-blue"></span>
-      <span class="mission-align-planet mission-align-yellow"></span>
-      <span class="mission-align-core"></span>
-    </div>
-  </div>
-
   <div class="mission-sphere" aria-hidden="true"></div>
-  <div class="mission-progress"><span id="mission-progress-label">MISSION 01 / 06</span><i></i></div>
+  <div class="mission-progress" aria-hidden="true"><span id="mission-progress-label">ORIGIN 01 / 05</span><i></i></div>
 </div>
 
 <section class="lp-hero" id="top">
   <div class="lp-hero-copy reveal">
-    <p class="lp-eyebrow lp-scope-label"><span>BIT</span><strong>SCOPE by Ballarpur Institute of Technology</strong></p>
+    <p class="lp-eyebrow lp-scope-label"><img class="lp-bit-logo" src="{{ url_for('static', filename='bit-logo.png') }}" alt="Ballarpur Institute of Technology"><strong>SCOPE by Ballarpur Institute of Technology</strong></p>
     <h1>YOUR NEXT<br>CHAPTER<br><em class="lp-headline-em">STARTS <span class="lp-headline-here">HERE.</span></em></h1>
     <p class="lp-lead">Challenge your knowledge, discover your potential, and take your first step towards understanding your competency.</p>
     <div class="lp-actions">
@@ -162,8 +145,8 @@
 <section class="lp-section lp-about" id="about">
   <div class="lp-about-grid">
     <div class="lp-about-art reveal" aria-label="Campus information placeholder">
-      <span>B</span>
-      <strong>BIT</strong>
+      <img class="lp-about-logo" src="{{ url_for('static', filename='bit-logo.png') }}" alt="Ballarpur Institute of Technology">
+      <strong aria-hidden="true"></strong>
       <small>CAMPUS / ACHIEVEMENTS</small>
     </div>
     <div class="lp-about-copy reveal">
@@ -215,8 +198,7 @@
 <footer class="lp-footer" id="contact">
   <div class="lp-footer-main">
     <div class="lp-footer-brand">
-      <span class="brand-mark" aria-hidden="true">B</span>
-      <strong>BIT</strong>
+      <img class="lp-footer-logo" src="{{ url_for('static', filename='bit-logo.png') }}" alt="Ballarpur Institute of Technology">
     </div>
     <p>Ballarpur Institute of Technology<br>Student Competency &amp; Potential Evaluation</p>
   </div>
@@ -251,11 +233,18 @@
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const seen = sessionStorage.getItem("mission-bit-seen") === "1";
       const replay = new URLSearchParams(window.location.search).get("replay") === "1";
+      const heroPanel = document.querySelector(".lp-hero");
       const heroCopy = document.querySelector(".lp-hero-copy");
       const heroArt = document.querySelector(".lp-hero-art");
+      const planets = document.querySelector(".mission-planets");
+      const core = document.querySelector(".mission-core");
+      const coreShadow = document.querySelector(".mission-core-shadow");
       const sphere = document.querySelector(".mission-sphere");
       let masterTimeline = null;
+      let finished = false;
       const finishIntro = () => {
+        if (finished) return;
+        finished = true;
         if (masterTimeline) {
           masterTimeline.kill();
         }
@@ -267,119 +256,252 @@
           const cleanUrl = window.location.pathname + window.location.hash;
           window.history.replaceState({}, "", cleanUrl);
         }
-        gsap.set(".reveal", { opacity: 1, y: 0 });
-        window.setTimeout(() => intro.remove(), 500);
+        if (typeof gsap !== "undefined") {
+          gsap.set(".reveal", { opacity: 1, y: 0 });
+        }
+        window.setTimeout(() => intro.remove(), 350);
       };
-      if (reduceMotion || seen && !replay) {
+      if (skipButton) {
+        skipButton.addEventListener("click", finishIntro, { once: true });
+      }
+      if (reduceMotion || seen && !replay || typeof gsap === "undefined") {
         finishIntro();
       } else {
         document.body.classList.add("mission-playing");
-        intro.classList.add("gsap-controlled");
         window.scrollTo({ top: 0, left: 0, behavior: "auto" });
-
-        gsap.set([
-          ".mission-spark",
-          ".mission-panel",
-          ".mission-space",
-          ".mission-align",
-        ], { opacity: 0, visibility: "hidden" });
-        gsap.set(".mission-sphere", {
-          opacity: 0,
-          visibility: "hidden",
+        gsap.set([".mission-spark", ".mission-burst", ".mission-planets", ".mission-spark-details", ".mission-core", ".mission-core-shadow"], {
+          autoAlpha: 0,
+        });
+        gsap.set(".mission-planet", { transformOrigin: "center center" });
+        gsap.set(planets, { svgOrigin: "400 250", transformOrigin: "center center" });
+        gsap.set(sphere, {
+          autoAlpha: 0,
           position: "fixed",
+          margin: 0,
+          transformOrigin: "50% 50%",
         });
 
-        const heroRect = heroCopy.getBoundingClientRect();
-        const coreRect = document.querySelector(".mission-align-core").getBoundingClientRect();
-        const viewportWidth = window.innerWidth;
-        const viewportHeight = window.innerHeight;
-
         masterTimeline = gsap.timeline({
-          defaults: { ease: "power2.inOut" },
+          defaults: { ease: "power2.out" },
           onComplete: finishIntro,
         });
 
         masterTimeline
-          .set(".mission-spark", { opacity: 1, visibility: "visible" }, 0)
-          .set(".mission-spark", { opacity: 0, visibility: "hidden" }, 1.15)
-          .set(".mission-panel", { opacity: 1, visibility: "visible" }, 0.85)
-          .from(".mission-panel-card", { x: "-120vw", rotation: -4, duration: 0.75, ease: "back.out(1.15)" }, 1.05)
-          .from(".mission-mini-ship", { x: "-80vw", y: 150, rotation: -18, duration: 0.9, ease: "power3.out" }, 1.35)
-          .set(".mission-panel", { opacity: 0, visibility: "hidden" }, 2.45)
-          .set(".mission-space", { opacity: 1, visibility: "visible" }, 2.15)
-          .from(".mission-flying-ship", { opacity: 0, duration: 0.25 }, 2.15)
-          .set(".mission-space", { opacity: 0, visibility: "hidden" }, 4.25)
-          .set(".mission-align", { opacity: 1, visibility: "visible" }, 4)
-          .from(".mission-align-center", { scale: 0.55, rotation: -720, duration: 1.35, ease: "power3.inOut" }, 4.05)
-          .set(sphere, {
-            opacity: 1,
-            visibility: "visible",
-            left: coreRect.left,
-            top: coreRect.top,
-            width: coreRect.width,
-            height: coreRect.height,
-            margin: 0,
-            borderRadius: "50%",
-            border: "8px solid #151515",
-            boxShadow: "14px 14px 0 #3155F5",
-          }, 5.15)
-          .to(sphere, {
-            left: 0,
-            top: 0,
-            width: viewportWidth,
-            height: viewportHeight,
-            borderRadius: "0%",
-            borderWidth: 0,
-            boxShadow: "none",
-            duration: 0.6,
+          .fromTo(".mission-spark", {
+            autoAlpha: 0,
+            scale: 0.12,
+            rotation: -18,
+            svgOrigin: "400 250",
+          }, {
+            autoAlpha: 1,
+            scale: 1,
+            rotation: 0,
+            duration: 0.28,
+            ease: "back.out(3)",
+          }, 0)
+          .to(".mission-spark", {
+            scale: 1.18,
+            rotation: 9,
+            duration: 0.16,
+            repeat: 1,
+            yoyo: true,
+            ease: "sine.inOut",
+          }, 0.28)
+          .fromTo(".mission-spark-details", {
+            autoAlpha: 0,
+            scale: 0,
+            svgOrigin: "400 250",
+          }, {
+            autoAlpha: 1,
+            scale: 1,
+            duration: 0.3,
+            stagger: 0.06,
+            ease: "back.out(2.2)",
+          }, 0.36)
+          .fromTo(".mission-burst", {
+            autoAlpha: 0,
+            scale: 0.08,
+            rotation: -24,
+            svgOrigin: "400 250",
+          }, {
+            autoAlpha: 1,
+            scale: 1.04,
+            rotation: 0,
+            duration: 0.42,
+            ease: "back.out(2.6)",
+          }, 0.82)
+          .to(".mission-burst", {
+            scale: 0.88,
+            autoAlpha: 0,
+            duration: 0.34,
+          }, 1.55)
+          .fromTo(".mission-planets", {
+            autoAlpha: 0,
+            scale: 0.28,
+            rotation: -24,
+          }, {
+            autoAlpha: 1,
+            scale: 1,
+            rotation: 12,
+            duration: 0.9,
+            ease: "back.out(1.7)",
+          }, 1.48)
+          .fromTo(".mission-planet-yellow", {
+            x: 150,
+            y: 100,
+            scale: 0.28,
+          }, {
+            x: 0,
+            y: 0,
+            scale: 1,
+            duration: 0.82,
+            ease: "back.out(1.8)",
+          }, 1.55)
+          .fromTo(".mission-planet-pink", {
+            x: -150,
+            y: 100,
+            scale: 0.28,
+          }, {
+            x: 0,
+            y: 0,
+            scale: 1,
+            duration: 0.86,
+            ease: "back.out(1.8)",
+          }, 1.6)
+          .fromTo(".mission-planet-blue", {
+            x: 150,
+            y: -100,
+            scale: 0.28,
+          }, {
+            x: 0,
+            y: 0,
+            scale: 1,
+            duration: 0.82,
+            ease: "back.out(1.8)",
+          }, 1.65)
+          .fromTo(".mission-planet-green", {
+            x: -150,
+            y: -100,
+            scale: 0.28,
+          }, {
+            x: 0,
+            y: 0,
+            scale: 1,
+            duration: 0.86,
+            ease: "back.out(1.8)",
+          }, 1.7)
+          .to(".mission-planet ellipse", {
+            rotation: 32,
+            duration: 0.72,
+            stagger: 0.08,
+            ease: "power2.out",
+          }, 1.82)
+          .to(".mission-planets", {
+            rotation: 0,
+            duration: 0.42,
+            ease: "power2.out",
+          }, 2.45)
+          .to(".mission-planet", {
+            x: (index) => [150, -150, 150, -150][index],
+            y: (index) => [100, 100, -100, -100][index],
+            scale: 0.28,
+            duration: 0.48,
+            stagger: 0.035,
+            ease: "back.in(1.4)",
+          }, 3.38)
+          .to(".mission-planets", {
+            scale: 0.86,
+            autoAlpha: 0.82,
+            duration: 0.42,
             ease: "power2.in",
-          }, 5.35)
-          .set(".mission-align", { opacity: 0, visibility: "hidden" }, 5.55)
-          .set(".mission-sphere", { backgroundColor: "#FFE500" }, 5.55)
+          }, 3.42)
+          .fromTo([".mission-core-shadow", ".mission-core"], {
+            autoAlpha: 0,
+            scale: 0.16,
+            svgOrigin: "400 250",
+          }, {
+            autoAlpha: 1,
+            scale: 1,
+            duration: 0.42,
+            stagger: 0.035,
+            ease: "back.out(2.2)",
+          }, 3.82)
+          .call(() => {
+            const coreRect = core.getBoundingClientRect();
+            gsap.set(sphere, {
+              autoAlpha: 1,
+              left: coreRect.left,
+              top: coreRect.top,
+              width: coreRect.width,
+              height: coreRect.height,
+              scale: 1,
+              borderRadius: "50%",
+              border: "8px solid #151515",
+              boxShadow: "10px 10px 0 #151515",
+            });
+            gsap.set(core, { autoAlpha: 0 });
+            gsap.set(coreShadow, { autoAlpha: 0 });
+          }, null, 4.28)
           .to(sphere, {
-            left: heroRect.left,
-            top: heroRect.top,
-            width: heroRect.width,
-            height: heroRect.height,
-            borderRadius: "0%",
-            borderWidth: 4,
-            borderColor: "#151515",
-            borderStyle: "solid",
-            boxShadow: "12px 12px 0 #151515",
-            duration: 0.78,
+            scale: () => {
+              const diameter = Math.max(sphere.offsetWidth, sphere.offsetHeight);
+              return Math.hypot(window.innerWidth, window.innerHeight) / diameter * 1.12;
+            },
+            duration: 0.62,
+            ease: "power2.in",
+          }, 4.3)
+          .to([".mission-skip", ".mission-progress"], {
+            autoAlpha: 0,
+            duration: 0.16,
+          }, 4.68)
+          .call(() => {
+            gsap.set(sphere, {
+              left: 0,
+              top: 0,
+              width: window.innerWidth,
+              height: window.innerHeight,
+              scale: 1,
+              borderRadius: 0,
+              borderWidth: 0,
+              boxShadow: "none",
+            });
+          }, null, 4.94)
+          .to(sphere, {
+            left: () => heroPanel.getBoundingClientRect().left,
+            top: () => heroPanel.getBoundingClientRect().top,
+            width: () => heroPanel.getBoundingClientRect().width,
+            height: () => heroPanel.getBoundingClientRect().height,
+            backgroundColor: () => window.getComputedStyle(heroPanel).backgroundColor,
+            duration: 0.82,
             ease: "power3.inOut",
-          }, 6)
-          .set(heroCopy, { opacity: 1, y: 0 }, 6.55)
-          .set(heroArt, { opacity: 1, y: 0 }, 6.65)
-          .to(sphere, { opacity: 0, duration: 0.18, ease: "power1.out" }, 6.72)
-          .set(".lp-marquee", { opacity: 1, y: 0 }, 6.82)
-          .set(intro, { opacity: 0, visibility: "hidden", pointerEvents: "none" }, 6.95);
+          }, 4.96)
+          .fromTo([heroCopy, heroArt], {
+            opacity: 0,
+            y: 24,
+          }, {
+            opacity: 1,
+            y: 0,
+            duration: 0.36,
+            stagger: 0.06,
+            ease: "power2.out",
+          }, 5.58)
+          .to(sphere, {
+            autoAlpha: 0,
+            duration: 0.18,
+            ease: "power1.out",
+          }, 5.82);
 
-        masterTimeline.call(() => {
-          progressLabel.textContent = "MISSION 01 / 06";
-        }, null, 0);
-        masterTimeline.call(() => {
-          progressLabel.textContent = "MISSION 02 / 06";
-          progressBar.style.transform = "scaleX(.32)";
-        }, null, 1.15);
-        masterTimeline.call(() => {
-          progressLabel.textContent = "MISSION 03 / 06";
-          progressBar.style.transform = "scaleX(.56)";
-        }, null, 2.15);
-        masterTimeline.call(() => {
-          progressLabel.textContent = "MISSION 04 / 06";
-          progressBar.style.transform = "scaleX(.78)";
-        }, null, 4);
-        masterTimeline.call(() => {
-          progressLabel.textContent = "MISSION 05 / 06";
-          progressBar.style.transform = "scaleX(.94)";
-        }, null, 5.15);
-        masterTimeline.call(() => {
-          progressLabel.textContent = "MISSION 06 / 06";
-          progressBar.style.transform = "scaleX(1)";
-        }, null, 6);
-
-        skipButton.addEventListener("click", finishIntro, { once: true });
+        const updateProgress = (label, scale, time) => {
+          masterTimeline.call(() => {
+            progressLabel.textContent = label;
+            progressBar.style.transform = `scaleX(${scale})`;
+          }, null, time);
+        };
+        updateProgress("ORIGIN 01 / 05", 0.08, 0);
+        updateProgress("ORIGIN 02 / 05", 0.28, 0.82);
+        updateProgress("ORIGIN 03 / 05", 0.56, 1.48);
+        updateProgress("ORIGIN 04 / 05", 0.78, 3.38);
+        updateProgress("ORIGIN 05 / 05", 1, 4.96);
       }
     }
     const ship = document.querySelector(".lp-rocket");
