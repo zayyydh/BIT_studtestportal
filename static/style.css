@@ -489,8 +489,34 @@ td small { display: block; margin-top: 4px; color: #8792a5; font-size: 10px; lin
 .site-footer { margin: 24px 10px 34px; color: #98a2b3; text-align: center; font-size: 10px; }
 
 @media (max-width: 700px) {
-  .topbar { min-height: 62px; padding: 0 18px; }
-  .top-links { gap: 12px; font-size: 11px; }
+  .topbar { position: relative; min-height: 62px; padding: 0 18px; }
+  .top-links {
+    position: absolute;
+    z-index: 120;
+    top: 62px;
+    left: 0;
+    right: 0;
+    display: none;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0;
+    padding: 8px 18px 16px;
+    background: #fff;
+    border-bottom: 3px solid var(--line);
+  }
+  .top-links.is-open { display: flex; }
+  .top-links a,
+  .top-links .link-button {
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 0;
+    border-bottom: 2px solid var(--line);
+  }
+  .top-links .inline-form { display: block; width: 100%; }
+  .top-links .link-button { text-align: left; }
+  .menu-toggle { display: block; }
   .page { width: min(100% - 28px, 560px); margin: 31px auto 40px; }
   .form-body { padding: 23px 20px; }
   .card-tab { padding: 0 20px; }
@@ -708,11 +734,17 @@ html { scroll-behavior: smooth; }
 .lp-rocket:active {
   filter: drop-shadow(3px 3px 0 rgba(21,21,21,.95));
 }
+.lp-headline-here {
+  display: inline-block;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
 .lp-flight-ship {
   position: fixed;
   z-index: 3000;
   pointer-events: none;
   transform-origin: 50% 50%;
+  transform-box: fill-box;
   will-change: left, top, transform;
 }
 .lp-flight-svg {
@@ -724,10 +756,10 @@ html { scroll-behavior: smooth; }
 }
 .lp-flight-exhaust {
   position: absolute;
-  left: -22px;
+  left: -38px;
   top: 50%;
-  width: 48px;
-  height: 24px;
+  width: 58px;
+  height: 28px;
   opacity: 0;
   transform: translateY(-50%) scaleX(.2);
   transform-origin: right center;
@@ -738,8 +770,8 @@ html { scroll-behavior: smooth; }
 .lp-impact-burst {
   position: fixed;
   z-index: 4000;
-  width: 190px;
-  height: 190px;
+  width: 150px;
+  height: 150px;
   pointer-events: none;
   background: #151515;
   clip-path: polygon(50% 0,58% 28%,74% 8%,73% 34%,100% 26%,79% 48%,100% 58%,74% 64%,82% 92%,58% 72%,50% 100%,42% 72%,18% 92%,26% 64%,0 58%,21% 48%,0 26%,27% 34%,26% 8%,42% 28%);
@@ -1089,7 +1121,7 @@ html { scroll-behavior: smooth; }
     border-bottom: 4px solid var(--ink);
   }
   .lp-hero h1 {
-    font-size: clamp(50px,16vw,78px);
+    font-size: clamp(44px,14.5vw,62px);
     letter-spacing: -3px;
   }
   .lp-lead { margin: 24px 0; font-size: 16px; }
@@ -1298,7 +1330,11 @@ html { scroll-behavior: smooth; }
     #F779B5;
   background-size:50px 50px;
 }
-.mission-flying-ship { animation:mission-flying 2.2s cubic-bezier(.35,.7,.15,1) .15s both; }
+.mission-flying-ship {
+  transform-origin: 50% 50%;
+  transform-box: fill-box;
+  animation:mission-flying 2.2s cubic-bezier(.35,.7,.15,1) .15s both;
+}
 .mission-trail { animation:mission-trail 1.4s steps(3) .2s both; }
 .mission-planet-pink { animation:mission-planet-pulse 1.2s ease-in-out infinite alternate; }
 .mission-planet-green { animation:mission-planet-pulse 1.2s ease-in-out .2s infinite alternate; }
@@ -1397,10 +1433,10 @@ html { scroll-behavior: smooth; }
   100%{opacity:0}
 }
 @keyframes mission-flying {
-  0%{transform:translate(300px,330px) rotate(-20deg) scale(.82,.88)}
-  28%{transform:translate(520px,180px) rotate(-32deg) scale(1.06,.94)}
-  58%{transform:translate(760px,420px) rotate(28deg) scale(.98,1.04)}
-  82%{transform:translate(880px,250px) rotate(-18deg) scale(1.04,.96)}
+  0%{transform:translate(300px,330px) rotate(-35deg) scale(.82,.88)}
+  28%{transform:translate(520px,180px) rotate(-35deg) scale(1.06,.94)}
+  58%{transform:translate(760px,420px) rotate(42deg) scale(.98,1.04)}
+  82%{transform:translate(880px,250px) rotate(-42deg) scale(1.04,.96)}
   100%{transform:translate(650px,355px) rotate(145deg) scale(.78,.86)}
 }
 @keyframes mission-trail { 0%{opacity:0} 30%,100%{opacity:1} }
@@ -1428,6 +1464,19 @@ html { scroll-behavior: smooth; }
   .mission-progress { left:12px; bottom:12px; width:170px; }
   .mission-align-center { width:min(82vw,420px); }
   .mission-sphere { width:58vw; margin:-29vw; }
+  .mission-flying-ship {
+    width:160px;
+    height:95px;
+    animation-name:mission-flying-mobile;
+  }
+}
+
+@keyframes mission-flying-mobile {
+  0%{transform:translate(35px,300px) rotate(-35deg) scale(.82,.88)}
+  28%{transform:translate(150px,150px) rotate(-35deg) scale(1.06,.94)}
+  58%{transform:translate(245px,300px) rotate(42deg) scale(.98,1.04)}
+  82%{transform:translate(290px,180px) rotate(-42deg) scale(1.04,.96)}
+  100%{transform:translate(180px,290px) rotate(145deg) scale(.78,.86)}
 }
 
 @media (prefers-reduced-motion: reduce) {
