@@ -610,6 +610,26 @@ html { scroll-behavior: smooth; }
   text-transform: uppercase;
 }
 .lp-eyebrow { display: flex; align-items: center; gap: 12px; }
+.lp-scope-label { max-width: 520px; }
+.lp-scope-label span {
+  width: auto;
+  min-width: 82px;
+  height: 38px;
+  padding: 0 10px;
+  border-radius: 0;
+  color: #fff;
+  background: var(--blue);
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+.lp-scope-label strong {
+  max-width: 260px;
+  font-size: 11px;
+  line-height: 1.35;
+  letter-spacing: .7px;
+  text-transform: uppercase;
+}
 .lp-eyebrow span {
   display: grid;
   width: 38px;
@@ -1457,6 +1477,19 @@ html { scroll-behavior: smooth; }
 }
 
 @media (max-width:700px) {
+  .lp-scope-label {
+    align-items: flex-start;
+    gap: 9px;
+  }
+  .lp-scope-label span {
+    min-width: 74px;
+    height: 34px;
+  }
+  .lp-scope-label strong {
+    max-width: 190px;
+    padding-top: 2px;
+    font-size: 9px;
+  }
   .mission-skip { top:12px; right:12px; }
   .mission-panel-card { width:calc(100vw - 40px); min-height:330px; border-width:5px; box-shadow:10px 10px 0 #151515; }
   .mission-panel-card h2 { font-size:clamp(34px,10vw,58px); letter-spacing:-2px; }
