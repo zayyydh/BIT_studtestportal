@@ -136,6 +136,26 @@ def create_app(test_config=None):
             return render_template("register.html", values=values), 400
 
         db = get_db()
+        existing = db.execute(
+            """
+            SELECT id FROM students
+            WHERE email = ?
+               OR mobile = ?
+               OR (full_name = ? AND class_level = ? AND school_name = ? AND school_address = ?)
+            LIMIT 1
+            """,
+            (
+                values["email"],
+                values["mobile"],
+                values["full_name"],
+                values["class_level"],
+                values["school_name"],
+                values["school_address"],
+            ),
+        ).fetchone()
+        if existing is not None:
+            flash("This student is already registered. Duplicate registrations are not accepted.", "error")
+            return render_template("register.html", values=values), 409
         try:
             cursor = db.execute(
                 """
@@ -197,6 +217,7 @@ def create_app(test_config=None):
             flash("There is no active quiz attempt. Register to begin.", "error")
             return redirect(url_for("register"))
         if attempt["submitted_at"]:
+            session["thanks_attempt_id"] = attempt["id"]
             return redirect(url_for("thanks"))
 
         db = get_db()
@@ -210,6 +231,7 @@ def create_app(test_config=None):
         now = datetime.now(timezone.utc).timestamp()
         if now >= deadline:
             finish_attempt(attempt, quiz, questions, timed_out=True)
+            session["thanks_attempt_id"] = attempt["id"]
             session.pop("attempt_id", None)
             session.pop("student_id", None)
             return redirect(url_for("thanks"))
@@ -238,13 +260,28 @@ def create_app(test_config=None):
             started.timestamp() + quiz["duration_minutes"] * 60
         )
         finish_attempt(attempt, quiz, questions, timed_out=timed_out)
+        session["thanks_attempt_id"] = attempt["id"]
         session.pop("attempt_id", None)
         session.pop("student_id", None)
         return redirect(url_for("thanks"))
 
     @app.get("/thanks")
     def thanks():
-        return render_template("thanks.html")
+        attempt_id = session.pop("thanks_attempt_id", None)
+        result = None
+        if attempt_id:
+            result = get_db().execute(
+                """
+                SELECT a.correct_count, a.question_count, a.accuracy, a.elapsed_seconds,
+                       s.full_name, q.title AS quiz_title
+                FROM attempts a
+                JOIN students s ON s.id = a.student_id
+                JOIN quizzes q ON q.id = a.quiz_id
+                WHERE a.id = ? AND a.submitted_at IS NOT NULL
+                """,
+                (attempt_id,),
+            ).fetchone()
+        return render_template("thanks.html", result=result)
 
     @app.get("/admin")
     def admin_home():

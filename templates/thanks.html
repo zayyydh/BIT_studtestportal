@@ -5,6 +5,16 @@
   <div class="success-mark" aria-hidden="true">✓</div>
   <p class="eyebrow">Test submitted</p>
   <h1>Thank you for taking the test.</h1>
-  <p class="intro-copy">Your response has been recorded. Please check your email for your result.</p>
+  {% if result %}
+    <p class="intro-copy">Your response has been recorded, {{ result.full_name }}.</p>
+    <div class="thank-you-results" aria-label="Test result">
+      <div><span>Quiz</span><strong>{{ result.quiz_title }}</strong></div>
+      <div><span>Score</span><strong>{{ result.correct_count }}/{{ result.question_count }}</strong></div>
+      <div><span>Accuracy</span><strong>{{ "%.2f"|format(result.accuracy) }}%</strong></div>
+      <div><span>Completion time</span><strong>{{ result.elapsed_seconds }} seconds</strong></div>
+    </div>
+  {% else %}
+    <p class="intro-copy">Your response has been recorded. Please check your email for your result.</p>
+  {% endif %}
 </section>
 {% endblock %}

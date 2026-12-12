@@ -40,7 +40,7 @@ class PortalTestCase(unittest.TestCase):
         self.assertIn(b"MISSION 01 / 06", response.data)
         self.assertIn(b'href="#bit-rocket"', response.data)
         self.assertIn(b"HOW IT WORKS", response.data)
-        self.assertIn(b"Admission Review", response.data)
+        self.assertIn(b"SCOPE Review", response.data)
         self.assertIn(b"Does taking the test guarantee admission?", response.data)
         self.assertIn(b"/register", response.data)
         self.assertNotIn(b"01 / THE ASSESSMENT", response.data)
@@ -216,7 +216,8 @@ class PortalTestCase(unittest.TestCase):
         )
         self.assertEqual(response.status_code, 200)
         self.assertIn(b"Thank you for taking the test", response.data)
-        self.assertNotIn(b"100%", response.data)
+        self.assertIn(b"1/1", response.data)
+        self.assertIn(b"100.00%", response.data)
         with self.app.app_context():
             result = get_db().execute("SELECT * FROM attempts").fetchone()
             self.assertEqual(result["correct_count"], 1)
@@ -261,6 +262,39 @@ class PortalTestCase(unittest.TestCase):
         with self.app.app_context():
             self.assertEqual(get_db().execute("SELECT COUNT(*) FROM students").fetchone()[0], 1)
             self.assertEqual(get_db().execute("SELECT COUNT(*) FROM attempts").fetchone()[0], 1)
+
+    def test_duplicate_student_information_is_rejected(self):
+        token = self.token(self.client, "/register")
+        first = self.client.post(
+            "/",
+            data={
+                "csrf_token": token,
+                "full_name": "Identical Student",
+                "class_level": "10th",
+                "mobile": "9000000001",
+                "email": "identical-one@example.com",
+                "school_name": "Identical School",
+                "school_address": "Identical Address",
+            },
+        )
+        self.assertIn(first.status_code, (302, 409))
+
+        token = self.token(self.app.test_client(), "/register")
+        second = self.app.test_client()
+        token = self.token(second, "/register")
+        response = second.post(
+            "/",
+            data={
+                "csrf_token": token,
+                "full_name": "Identical Student",
+                "class_level": "10th",
+                "mobile": "9000000002",
+                "email": "identical-two@example.com",
+                "school_name": "Identical School",
+                "school_address": "Identical Address",
+            },
+        )
+        self.assertEqual(response.status_code, 409)
 
     def test_duplicate_submission_does_not_double_count_or_change_answers(self):
         self.create_admin()
