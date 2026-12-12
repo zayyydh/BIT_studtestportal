@@ -4,14 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f7fb">
-  <title>{% block title %}BIT Student Test Portal{% endblock %}</title>
+  <title>{% block title %}BIT Student Competency &amp; Potential Evaluation{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body class="{% block body_class %}{% endblock %}">
   <header class="topbar">
     <a class="brand" href="{{ url_for('register') }}">
-      <span class="brand-mark" aria-hidden="true">B</span>
-      <span>BIT Student Test Portal</span>
+      <img class="scope-brand-logo" src="{{ url_for('static', filename='scope-logo.png') }}" alt="SCOPE">
     </a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation" aria-label="Open menu">
       <span></span><span></span><span></span>
@@ -23,14 +22,12 @@
         <a href="#contact">Contact</a>
         <a href="{{ url_for('student_register') }}">Student Login</a>
       {% endif %}
-      {% if admin_logged_in %}
+      {% if admin_logged_in and request.endpoint and request.endpoint.startswith('admin_') %}
         <a href="{{ url_for('admin_dashboard') }}">Admin portal</a>
         <form action="{{ url_for('admin_logout') }}" method="post" class="inline-form">
           <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
           <button class="link-button" type="submit">Sign out</button>
         </form>
-      {% else %}
-        <a href="{{ url_for('admin_login') }}">Admin Portal</a>
       {% endif %}
     </nav>
   </header>
@@ -48,7 +45,7 @@
     {% block content %}{% endblock %}
   </main>
   {% block footer %}
-  <footer class="site-footer">BIT Student Test Portal · Local student testing</footer>
+  <footer class="site-footer">© 2026 Ballarpur Institute of Technology · Developed by SynoraAI Labs</footer>
   {% endblock %}
   <script>
     (() => {

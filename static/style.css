@@ -52,6 +52,13 @@ a { color: inherit; }
   font-weight: 750;
   letter-spacing: -.5px;
 }
+.scope-brand-logo {
+  display: block;
+  width: clamp(150px, 15vw, 210px);
+  height: 48px;
+  object-fit: contain;
+  object-position: left center;
+}
 
 .brand-mark {
   width: 34px;
@@ -490,6 +497,10 @@ td small { display: block; margin-top: 4px; color: #8792a5; font-size: 10px; lin
 
 @media (max-width: 700px) {
   .topbar { position: relative; min-height: 62px; padding: 0 18px; }
+  .scope-brand-logo {
+    width: 132px;
+    height: 44px;
+  }
   .top-links {
     position: absolute;
     z-index: 120;
