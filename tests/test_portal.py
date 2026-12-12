@@ -43,6 +43,8 @@ class PortalTestCase(unittest.TestCase):
         self.assertIn(b"Admission Review", response.data)
         self.assertIn(b"Does taking the test guarantee admission?", response.data)
         self.assertIn(b"/register", response.data)
+        self.assertNotIn(b"01 / THE ASSESSMENT", response.data)
+        self.assertNotIn(b"Choose your level", response.data)
         response = self.client.get("/register")
         self.assertEqual(response.status_code, 200)
         self.assertIn(b"Student information", response.data)

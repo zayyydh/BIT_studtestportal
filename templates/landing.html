@@ -5,16 +5,33 @@
 <svg width="0" height="0" aria-hidden="true" style="position:absolute">
   <defs>
     <symbol id="bit-rocket" viewBox="0 0 220 130">
-      <g transform="translate(8 9)">
-        <path d="M74 31C103 17 147 23 169 43C183 56 183 74 168 88C145 108 101 112 72 96C54 86 48 63 74 31Z" fill="#3155F5" stroke="#151515" stroke-width="6" stroke-linejoin="round"/>
+      <g stroke="#151515" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M46 51H24L8 65L24 79H46Z" fill="#FFE500"/>
+        <path d="M24 58L7 65L24 72Z" fill="#EF3D43"/>
+        <path d="M43 42L85 20L112 48H56Z" fill="#F779B5"/>
+        <path d="M43 88L85 112L112 82H56Z" fill="#3155F5"/>
+        <path d="M48 48C67 32 91 28 121 32C153 35 177 48 197 65C177 82 153 95 121 98C91 102 67 98 48 82Z" fill="#FFFFFF"/>
+        <path d="M197 65L220 65L197 82C199 75 199 71 197 65Z" fill="#3155F5"/>
+        <path d="M48 48V82H35V48Z" fill="#25C493"/>
+        <path d="M116 36C137 36 155 46 167 58C155 68 137 74 116 74C128 62 128 48 116 36Z" fill="#3155F5"/>
+        <path d="M126 43C143 44 155 51 162 58C154 65 143 68 130 68C135 59 135 51 126 43Z" fill="#FFE500"/>
+        <circle cx="77" cy="65" r="9" fill="#F779B5"/>
+        <path d="M74 62H80M77 59V65" fill="none"/>
+
+        <g transform="translate(5 1)">
+          <ellipse cx="112" cy="24" rx="15" ry="16" fill="#F779B5"/>
+          <path d="M100 20C102 6 123 5 127 19C120 16 108 16 100 20Z" fill="#151515"/>
+          <circle cx="107" cy="24" r="2" fill="#151515" stroke="none"/>
+          <circle cx="117" cy="24" r="2" fill="#151515" stroke="none"/>
+          <path d="M109 29C112 31 115 31 118 29" fill="none" stroke-width="3"/>
+          <path d="M102 38L119 38L124 52H98Z" fill="#FFE500"/>
+          <path d="M101 42L91 50L96 56L108 49Z" fill="#25C493"/>
+          <path d="M120 42L130 50L125 56L114 49Z" fill="#25C493"/>
+          <path d="M103 51L96 66H106L112 52Z" fill="#3155F5"/>
+          <path d="M114 51L120 66H130L119 52Z" fill="#3155F5"/>
+          <path d="M96 66H107M120 66H131" fill="none"/>
+        </g>
       </g>
-      <path d="M56 55H36L18 42V86L38 73H58Z" fill="#FFE500" stroke="#151515" stroke-width="6" stroke-linejoin="round"/>
-      <path d="M74 31C103 17 147 23 169 43C183 56 183 74 168 88C145 108 101 112 72 96C54 86 48 63 74 31Z" fill="#FFFFFF" stroke="#151515" stroke-width="6" stroke-linejoin="round"/>
-      <path d="M146 35L176 18V53Z" fill="#EF3D43" stroke="#151515" stroke-width="6" stroke-linejoin="round"/>
-      <path d="M146 83L176 100V66Z" fill="#EF3D43" stroke="#151515" stroke-width="6" stroke-linejoin="round"/>
-      <circle cx="124" cy="65" r="21" fill="#FFE500" stroke="#151515" stroke-width="6"/>
-      <circle cx="124" cy="65" r="8" fill="#FFFFFF" stroke="#151515" stroke-width="4"/>
-      <path d="M67 54H82M67 76H82" fill="none" stroke="#151515" stroke-width="5" stroke-linecap="square"/>
     </symbol>
   </defs>
 </svg>
@@ -40,7 +57,7 @@
   </div>
 
   <div class="mission-scene mission-space" aria-hidden="true">
-    <svg class="mission-space-art" viewBox="0 0 1200 700">
+    <svg class="mission-space-art" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
       <path class="mission-orbit mission-orbit-a" d="M110 410C255 180 510 120 720 280C930 440 1050 400 1120 260" fill="none" stroke="#151515" stroke-width="7"/>
       <path class="mission-orbit mission-orbit-b" d="M180 180C420 20 880 70 1030 330C1120 490 920 620 650 590" fill="none" stroke="#151515" stroke-width="7"/>
       <g class="mission-planet mission-planet-pink">
@@ -89,15 +106,14 @@
 <section class="lp-hero" id="top">
   <div class="lp-hero-copy reveal">
     <p class="lp-eyebrow"><span>BIT</span> Admissions Assessment</p>
-    <h1>YOUR NEXT<br>CHAPTER<br><em>STARTS HERE.</em></h1>
+    <h1>YOUR NEXT<br>CHAPTER<br><em class="lp-headline-em">STARTS HERE.</em></h1>
     <p class="lp-lead">Challenge your knowledge, discover your potential, and take your first step towards joining Ballarpur Institute of Technology.</p>
     <div class="lp-actions">
       <a class="lp-button lp-button-primary" href="{{ url_for('student_register') }}">Register for the test <span>→</span></a>
       <a class="lp-button lp-button-secondary" href="#how-it-works">How it works <span>↓</span></a>
-      <a class="mission-replay-link" href="?replay=1">Replay mission <span>↻</span></a>
     </div>
   </div>
-  <div class="lp-hero-art" aria-hidden="true">
+  <div class="lp-hero-art">
     <div class="lp-art-grid"></div>
     <div class="lp-sun"></div>
     <div class="lp-art-card">
@@ -105,27 +121,12 @@
       <strong>10 / 12</strong>
       <small>ASSESSMENT OPEN</small>
     </div>
-    <svg class="lp-rocket" viewBox="0 0 220 130" role="img" aria-label="Stylized space rocket"><use href="#bit-rocket"/></svg>
+    <svg class="lp-rocket" viewBox="0 0 220 130" role="button" tabindex="0" aria-label="Animate the spaceship"><use href="#bit-rocket"/></svg>
   </div>
 </section>
 
 <section class="lp-marquee" aria-label="Assessment highlights">
   <div>CLASS 10 + CLASS 12 <span>★</span> MCQ ASSESSMENT <span>★</span> EMAIL RESULT <span>★</span> MANUAL REVIEW <span>★</span></div>
-</section>
-
-<section class="lp-section lp-assessment" id="about">
-  <div class="lp-section-label reveal">01 / THE ASSESSMENT</div>
-  <div class="lp-assessment-grid">
-    <div class="lp-assessment-heading reveal">
-      <p class="lp-kicker">A strong start matters</p>
-      <h2>SHOW WHAT<br>YOU <em>CAN DO.</em></h2>
-    </div>
-    <div class="lp-assessment-copy reveal">
-      <p>The BIT Student Assessment gives prospective students a focused opportunity to demonstrate subject knowledge, reasoning, and readiness.</p>
-      <p>Complete the assessment after registering. Your result supports the admission team, but the college makes every admission decision through a manual review of the full application.</p>
-      <a class="lp-text-link" href="{{ url_for('student_register') }}">Start your registration <span>→</span></a>
-    </div>
-  </div>
 </section>
 
 <section class="lp-section lp-how" id="how-it-works">
@@ -160,32 +161,7 @@
   </div>
 </section>
 
-<section class="lp-section lp-eligibility">
-  <div class="lp-section-heading reveal">
-    <div>
-      <p class="lp-kicker">Choose your level</p>
-      <h2>WHO CAN REGISTER?</h2>
-    </div>
-  </div>
-  <div class="lp-grade-grid">
-    <article class="lp-grade-card lp-grade-yellow reveal">
-      <span class="lp-grade-label">PATHWAY A</span>
-      <strong>10<small>TH</small></strong>
-      <h3>Class 10 students</h3>
-      <p>Are you completing Class 10 and exploring the next stage of your academic journey? Register to begin the assessment process.</p>
-      <a class="lp-text-link" href="{{ url_for('student_register') }}">Register as Class 10 <span>→</span></a>
-    </article>
-    <article class="lp-grade-card lp-grade-white reveal">
-      <span class="lp-grade-label">PATHWAY B</span>
-      <strong>12<small>TH</small></strong>
-      <h3>Class 12 students</h3>
-      <p>Are you completing Class 12 and preparing for admission to BIT? Register to begin the assessment process.</p>
-      <a class="lp-text-link" href="{{ url_for('student_register') }}">Register as Class 12 <span>→</span></a>
-    </article>
-  </div>
-</section>
-
-<section class="lp-section lp-about">
+<section class="lp-section lp-about" id="about">
   <div class="lp-about-grid">
     <div class="lp-about-art reveal" aria-label="Campus information placeholder">
       <span>B</span>
@@ -273,6 +249,7 @@
 {% endblock %}
 
 {% block scripts %}
+<script src="{{ url_for('static', filename='gsap.min.js') }}"></script>
 <script>
   (() => {
     const intro = document.getElementById("mission-intro");
@@ -283,35 +260,378 @@
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const seen = sessionStorage.getItem("mission-bit-seen") === "1";
       const replay = new URLSearchParams(window.location.search).get("replay") === "1";
+      const heroCopy = document.querySelector(".lp-hero-copy");
+      const heroArt = document.querySelector(".lp-hero-art");
+      const sphere = document.querySelector(".mission-sphere");
+      let masterTimeline = null;
       const finishIntro = () => {
+        if (masterTimeline) {
+          masterTimeline.kill();
+        }
+        window.scrollTo({ top: 0, left: 0, behavior: "auto" });
         intro.classList.add("mission-finished");
         document.body.classList.remove("mission-playing");
         sessionStorage.setItem("mission-bit-seen", "1");
+        if (replay) {
+          const cleanUrl = window.location.pathname + window.location.hash;
+          window.history.replaceState({}, "", cleanUrl);
+        }
+        gsap.set(".reveal", { opacity: 1, y: 0 });
         window.setTimeout(() => intro.remove(), 500);
       };
       if (reduceMotion || seen && !replay) {
         finishIntro();
       } else {
         document.body.classList.add("mission-playing");
-        const stages = [
-          [0, "MISSION 01 / 06"],
-          [1800, "MISSION 02 / 06"],
-          [3600, "MISSION 03 / 06"],
-          [6200, "MISSION 04 / 06"],
-          [8200, "MISSION 05 / 06"],
-          [9800, "MISSION 06 / 06"],
-        ];
-        stages.forEach(([time, label]) => {
-          window.setTimeout(() => { progressLabel.textContent = label; }, time);
+        intro.classList.add("gsap-controlled");
+        window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+
+        gsap.set([
+          ".mission-spark",
+          ".mission-panel",
+          ".mission-space",
+          ".mission-align",
+        ], { opacity: 0, visibility: "hidden" });
+        gsap.set(".mission-sphere", {
+          opacity: 0,
+          visibility: "hidden",
+          position: "fixed",
         });
-        window.setTimeout(() => { progressBar.style.transform = "scaleX(.32)"; }, 1800);
-        window.setTimeout(() => { progressBar.style.transform = "scaleX(.56)"; }, 3600);
-        window.setTimeout(() => { progressBar.style.transform = "scaleX(.78)"; }, 6200);
-        window.setTimeout(() => { progressBar.style.transform = "scaleX(.94)"; }, 8200);
-        window.setTimeout(() => { progressBar.style.transform = "scaleX(1)"; }, 9800);
-        skipButton.addEventListener("click", finishIntro);
-        window.setTimeout(finishIntro, 11800);
+
+        const heroRect = heroCopy.getBoundingClientRect();
+        const coreRect = document.querySelector(".mission-align-core").getBoundingClientRect();
+        const viewportWidth = window.innerWidth;
+        const viewportHeight = window.innerHeight;
+
+        masterTimeline = gsap.timeline({
+          defaults: { ease: "power2.inOut" },
+          onComplete: finishIntro,
+        });
+
+        masterTimeline
+          .set(".mission-spark", { opacity: 1, visibility: "visible" }, 0)
+          .set(".mission-spark", { opacity: 0, visibility: "hidden" }, 1.15)
+          .set(".mission-panel", { opacity: 1, visibility: "visible" }, 0.85)
+          .from(".mission-panel-card", { x: "-120vw", rotation: -4, duration: 0.75, ease: "back.out(1.15)" }, 1.05)
+          .from(".mission-mini-ship", { x: "-80vw", y: 150, rotation: -18, duration: 0.9, ease: "power3.out" }, 1.35)
+          .set(".mission-panel", { opacity: 0, visibility: "hidden" }, 2.45)
+          .set(".mission-space", { opacity: 1, visibility: "visible" }, 2.15)
+          .from(".mission-flying-ship", { opacity: 0, duration: 0.25 }, 2.15)
+          .set(".mission-space", { opacity: 0, visibility: "hidden" }, 4.25)
+          .set(".mission-align", { opacity: 1, visibility: "visible" }, 4)
+          .from(".mission-align-center", { scale: 0.55, rotation: -720, duration: 1.35, ease: "power3.inOut" }, 4.05)
+          .set(sphere, {
+            opacity: 1,
+            visibility: "visible",
+            left: coreRect.left,
+            top: coreRect.top,
+            width: coreRect.width,
+            height: coreRect.height,
+            margin: 0,
+            borderRadius: "50%",
+            border: "8px solid #151515",
+            boxShadow: "14px 14px 0 #3155F5",
+          }, 5.15)
+          .to(sphere, {
+            left: 0,
+            top: 0,
+            width: viewportWidth,
+            height: viewportHeight,
+            borderRadius: "0%",
+            borderWidth: 0,
+            boxShadow: "none",
+            duration: 0.6,
+            ease: "power2.in",
+          }, 5.35)
+          .set(".mission-align", { opacity: 0, visibility: "hidden" }, 5.55)
+          .set(".mission-sphere", { backgroundColor: "#FFE500" }, 5.55)
+          .to(sphere, {
+            left: heroRect.left,
+            top: heroRect.top,
+            width: heroRect.width,
+            height: heroRect.height,
+            borderRadius: "0%",
+            borderWidth: 4,
+            borderColor: "#151515",
+            borderStyle: "solid",
+            boxShadow: "12px 12px 0 #151515",
+            duration: 0.78,
+            ease: "power3.inOut",
+          }, 6)
+          .set(heroCopy, { opacity: 1, y: 0 }, 6.55)
+          .set(heroArt, { opacity: 1, y: 0 }, 6.65)
+          .to(sphere, { opacity: 0, duration: 0.18, ease: "power1.out" }, 6.72)
+          .set(".lp-marquee", { opacity: 1, y: 0 }, 6.82)
+          .set(intro, { opacity: 0, visibility: "hidden", pointerEvents: "none" }, 6.95);
+
+        masterTimeline.call(() => {
+          progressLabel.textContent = "MISSION 01 / 06";
+        }, null, 0);
+        masterTimeline.call(() => {
+          progressLabel.textContent = "MISSION 02 / 06";
+          progressBar.style.transform = "scaleX(.32)";
+        }, null, 1.15);
+        masterTimeline.call(() => {
+          progressLabel.textContent = "MISSION 03 / 06";
+          progressBar.style.transform = "scaleX(.56)";
+        }, null, 2.15);
+        masterTimeline.call(() => {
+          progressLabel.textContent = "MISSION 04 / 06";
+          progressBar.style.transform = "scaleX(.78)";
+        }, null, 4);
+        masterTimeline.call(() => {
+          progressLabel.textContent = "MISSION 05 / 06";
+          progressBar.style.transform = "scaleX(.94)";
+        }, null, 5.15);
+        masterTimeline.call(() => {
+          progressLabel.textContent = "MISSION 06 / 06";
+          progressBar.style.transform = "scaleX(1)";
+        }, null, 6);
+
+        skipButton.addEventListener("click", finishIntro, { once: true });
       }
+    }
+    const ship = document.querySelector(".lp-rocket");
+    if (ship && typeof gsap !== "undefined") {
+      const headline = document.querySelector(".lp-headline-em");
+      const heroCard = document.querySelector(".lp-hero-copy");
+      const hero = document.querySelector(".lp-hero");
+      let activeTimeline = null;
+      let impactTimeline = null;
+      let flight = null;
+      let flightExhaust = null;
+      let effectNodes = [];
+      let isRunning = false;
+
+      const removeEffects = () => {
+        effectNodes.forEach((node) => node.remove());
+        effectNodes = [];
+        if (flight) {
+          flight.remove();
+          flight = null;
+          flightExhaust = null;
+        }
+      };
+
+      const cleanupInteractive = () => {
+        if (impactTimeline) {
+          impactTimeline.kill();
+          impactTimeline = null;
+        }
+        removeEffects();
+        gsap.set(ship, { opacity: 1, clearProps: "transform" });
+        gsap.set(headline, { clearProps: "transform" });
+        gsap.set(hero, { clearProps: "transform" });
+        ship.removeAttribute("aria-pressed");
+        ship.setAttribute("aria-label", "Animate the spaceship");
+        isRunning = false;
+        activeTimeline = null;
+      };
+
+      const stopInteractive = () => {
+        if (activeTimeline) {
+          activeTimeline.kill();
+        }
+        cleanupInteractive();
+      };
+
+      const createImpact = (x, y) => {
+        const burst = document.createElement("div");
+        burst.className = "lp-impact-burst";
+        burst.style.left = x + "px";
+        burst.style.top = y + "px";
+
+        const bang = document.createElement("div");
+        bang.className = "lp-impact-bang";
+        bang.textContent = "BANG!";
+        bang.style.left = (x + 54) + "px";
+        bang.style.top = (y - 50) + "px";
+
+        document.body.append(burst, bang);
+        effectNodes.push(burst, bang);
+
+        const fragmentColors = ["#FFE500", "#3155F5", "#F779B5", "#25C493", "#FFFFFF"];
+        for (let index = 0; index < 10; index += 1) {
+          const fragment = document.createElement("span");
+          fragment.className = "lp-impact-fragment";
+          fragment.style.left = x + "px";
+          fragment.style.top = y + "px";
+          fragment.style.background = fragmentColors[index % fragmentColors.length];
+          fragment.style.borderRadius = index % 3 === 0 ? "50%" : "0";
+          document.body.append(fragment);
+          effectNodes.push(fragment);
+        }
+
+        const fragments = effectNodes.filter((node) => node.classList.contains("lp-impact-fragment"));
+        impactTimeline = gsap.timeline();
+        impactTimeline
+          .fromTo(burst, { scale: 0.15, opacity: 0, rotation: -18 }, { scale: 1, opacity: 1, rotation: 8, duration: 0.18, ease: "back.out(2)" })
+          .fromTo(bang, { scale: 0.2, opacity: 0, rotation: -16 }, { scale: 1, opacity: 1, rotation: -7, duration: 0.22, ease: "back.out(2.5)" }, "<")
+          .to(fragments, {
+            x: (index) => Math.cos((index / fragments.length) * Math.PI * 2) * (70 + (index % 3) * 18),
+            y: (index) => Math.sin((index / fragments.length) * Math.PI * 2) * (65 + (index % 4) * 12),
+            rotation: (index) => 180 + index * 32,
+            duration: 0.42,
+            ease: "power3.out",
+            stagger: 0.015,
+          }, "<")
+          .to(burst, { scale: 1.18, opacity: 0, duration: 0.28, ease: "power2.out" }, "+=0.12")
+          .to(bang, { scale: 0.8, opacity: 0, duration: 0.18 }, "<")
+          .to(fragments, { opacity: 0, duration: 0.18, stagger: 0.01 }, "<");
+
+        gsap.fromTo(headline,
+          { scaleX: 0.68, scaleY: 1.32, rotation: -5 },
+          { scaleX: 1, scaleY: 1, rotation: 0, duration: 0.58, ease: "elastic.out(1,0.42)" }
+        );
+        gsap.to(hero, {
+          x: 9,
+          y: 5,
+          duration: 0.045,
+          repeat: 8,
+          yoyo: true,
+          ease: "none",
+          onComplete: () => gsap.set(hero, { x: 0, y: 0 }),
+        });
+      };
+
+      const startInteractive = () => {
+        if (isRunning) {
+          stopInteractive();
+          return;
+        }
+
+        const startRect = ship.getBoundingClientRect();
+        const cardRect = heroCard.getBoundingClientRect();
+        const headlineRect = headline.getBoundingClientRect();
+        const width = startRect.width;
+        const height = startRect.height;
+
+        flight = document.createElement("div");
+        flight.className = "lp-flight-ship";
+        flight.style.width = width + "px";
+        flight.style.height = height + "px";
+        flight.style.left = startRect.left + "px";
+        flight.style.top = startRect.top + "px";
+
+        const flightSvg = ship.cloneNode(true);
+        flightSvg.removeAttribute("role");
+        flightSvg.removeAttribute("tabindex");
+        flightSvg.removeAttribute("aria-label");
+        flightSvg.setAttribute("class", "lp-flight-svg");
+        flightSvg.setAttribute("aria-hidden", "true");
+
+        flightExhaust = document.createElement("span");
+        flightExhaust.className = "lp-flight-exhaust";
+        flight.append(flightSvg, flightExhaust);
+        document.body.append(flight);
+        effectNodes.push(flight);
+
+        gsap.set(ship, { opacity: 0 });
+        ship.setAttribute("aria-pressed", "true");
+        ship.setAttribute("aria-label", "Stop the spaceship animation");
+        isRunning = true;
+
+        const pad = Math.min(28, Math.max(12, cardRect.width * 0.04));
+        const center = (left, top) => ({
+          left: Math.max(0, Math.min(window.innerWidth - width, left - width / 2)),
+          top: Math.max(0, Math.min(window.innerHeight - height, top - height / 2)),
+        });
+        const topRight = center(cardRect.right - pad, cardRect.top + pad);
+        const topLeft = center(cardRect.left + pad, cardRect.top + pad);
+        const bottomLeft = center(cardRect.left + pad, cardRect.bottom - pad);
+        const bottomRight = center(cardRect.right - pad, cardRect.bottom - pad);
+        const impactX = headlineRect.left + headlineRect.width / 2;
+        const impactY = headlineRect.top + headlineRect.height / 2;
+        const impact = center(impactX, impactY);
+
+        activeTimeline = gsap.timeline({
+          onComplete: cleanupInteractive,
+        });
+        activeTimeline
+          .set(flightExhaust, { opacity: 0.35, scaleX: 0.35 })
+          .to(flight, {
+            left: topRight.left,
+            top: topRight.top - 26,
+            rotation: -18,
+            duration: 0.78,
+            ease: "power3.out",
+          })
+          .to(flightExhaust, { opacity: 0.85, scaleX: 1.2, duration: 0.35, ease: "power2.out" }, "<")
+          .to(flight, {
+            left: topLeft.left,
+            top: topLeft.top,
+            rotation: 180,
+            duration: 0.68,
+            ease: "power1.inOut",
+          })
+          .to(flight, {
+            left: bottomLeft.left,
+            top: bottomLeft.top,
+            rotation: 90,
+            duration: 0.62,
+            ease: "power1.inOut",
+          })
+          .to(flight, {
+            left: bottomRight.left,
+            top: bottomRight.top,
+            rotation: 0,
+            duration: 0.58,
+            ease: "power1.inOut",
+          })
+          .to(flight, {
+            left: topRight.left,
+            top: topRight.top,
+            rotation: -90,
+            duration: 0.44,
+            ease: "power2.in",
+          })
+          .to(flightExhaust, { opacity: 1, scaleX: 1.8, duration: 0.24 }, "<")
+          .to(flight, {
+            left: topRight.left + 38,
+            top: topRight.top - 48,
+            rotation: -32,
+            scale: 1.08,
+            duration: 0.28,
+            ease: "power2.in",
+          })
+          .to(flight, {
+            left: impact.left,
+            top: impact.top,
+            rotation: 14,
+            scale: 1.12,
+            duration: 0.38,
+            ease: "power3.in",
+          })
+          .call(() => createImpact(impactX, impactY))
+          .to(flightExhaust, { opacity: 0, scaleX: 0.2, duration: 0.25 }, "+=0.15")
+          .to(flight, {
+            left: startRect.left,
+            top: startRect.top,
+            rotation: -12,
+            scale: 1,
+            duration: 0.62,
+            ease: "power3.inOut",
+          })
+          .set(flightExhaust, { opacity: 0 })
+          .set(ship, { opacity: 1 })
+          .call(() => {
+            removeEffects();
+            gsap.set(ship, { opacity: 1 });
+            gsap.set(headline, { clearProps: "transform" });
+            gsap.set(hero, { clearProps: "transform" });
+            ship.removeAttribute("aria-pressed");
+            ship.setAttribute("aria-label", "Animate the spaceship");
+            isRunning = false;
+          });
+      };
+
+      ship.addEventListener("click", startInteractive);
+      ship.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          startInteractive();
+        }
+      });
     }
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const items = document.querySelectorAll(".reveal");
