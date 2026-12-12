@@ -17,10 +17,10 @@
     </button>
     <nav class="top-links" id="main-navigation" aria-label="Main navigation">
       {% if request.endpoint == 'register' %}
-        <a href="#about">About</a>
         <a href="#how-it-works">How It Works</a>
+        <a href="#about">About</a>
+        <a href="#faq">FAQ</a>
         <a href="#contact">Contact</a>
-        <a href="{{ url_for('student_register') }}">Student Login</a>
       {% endif %}
       {% if admin_logged_in and request.endpoint and request.endpoint.startswith('admin_') %}
         <a href="{{ url_for('admin_dashboard') }}">Admin portal</a>

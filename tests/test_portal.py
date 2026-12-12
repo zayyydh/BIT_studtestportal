@@ -54,6 +54,7 @@ class PortalTestCase(unittest.TestCase):
         self.assertIn(b"Developed by SynoraAI Labs", response.data)
         self.assertIn(b"Student Competency &amp; Potential Evaluation", response.data)
         self.assertNotIn(b"Student Assessment Portal", response.data)
+        self.assertNotIn(b"Student Login", response.data)
         self.assertIn(b"KNOW", response.data)
         self.assertIn(b"YOUR", response.data)
         self.assertIn(b"POTENTIAL", response.data)
