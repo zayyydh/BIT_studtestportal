@@ -743,6 +743,16 @@ html { scroll-behavior: smooth; }
 .lp-art-card span,
 .lp-art-card small { font-size: 12px; font-weight: 950; letter-spacing: 2px; }
 .lp-art-card strong { font-size: 58px; line-height: 1; }
+.lp-art-card strong {
+  font-size: 36px;
+  line-height: .88;
+  letter-spacing: -1px;
+}
+.lp-art-card small {
+  font-size: 9px;
+  line-height: 1.35;
+  letter-spacing: 1px;
+}
 .lp-rocket {
   position: absolute;
   z-index: 20;
@@ -1099,7 +1109,7 @@ html { scroll-behavior: smooth; }
   .lp-hero-copy { padding-inline: 3.5vw; }
   .lp-hero h1 { font-size: clamp(50px,7vw,78px); letter-spacing: -3px; }
   .lp-art-card { width: 180px; min-height: 210px; left: 8%; }
-  .lp-art-card strong { font-size: 52px; }
+  .lp-art-card strong { font-size: 34px; }
   .lp-rocket { width: clamp(170px,18vw,210px); }
   .lp-step-grid { grid-template-columns: repeat(2,1fr); }
   .lp-step:nth-child(2) { border-right: 0; }
@@ -1167,7 +1177,7 @@ html { scroll-behavior: smooth; }
     top: 12%;
     left: 8%;
   }
-  .lp-art-card strong { font-size: 48px; }
+  .lp-art-card strong { font-size: 32px; }
   .lp-rocket { right: 7%; top: 50%; width: 145px; }
   .lp-sun { width: 230px; height: 230px; }
   .lp-marquee { padding: 13px 0; font-size: 11px; }
